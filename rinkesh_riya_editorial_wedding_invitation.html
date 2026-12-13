@@ -22,6 +22,9 @@
             alabaster: '#FAF7F2',
             silk: '#F3ECE0',
             blush: '#F7E7E9',
+            sage: '#E8F0E9',
+            lavender: '#F0EDF6',
+            peach: '#F9EADF',
             gold: {
               DEFAULT: '#9E7527',
               light: '#C59E47',
@@ -48,10 +51,22 @@
       background-color: #FAF7F2;
       background-image:
         radial-gradient(circle at 50% 0%, rgba(247, 231, 233, 0.72) 0%, transparent 52%),
+        radial-gradient(circle at 88% 18%, rgba(240, 237, 246, 0.78) 0%, transparent 36%),
+        radial-gradient(circle at 8% 78%, rgba(232, 240, 233, 0.78) 0%, transparent 38%),
+        radial-gradient(circle at 92% 78%, rgba(249, 234, 223, 0.58) 0%, transparent 34%),
         radial-gradient(circle at 12% 38%, rgba(243, 236, 224, 0.85) 0%, transparent 45%),
         radial-gradient(circle at 88% 68%, rgba(247, 231, 233, 0.55) 0%, transparent 48%),
         radial-gradient(rgba(158, 117, 39, 0.12) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 34px 34px;
+    }
+
+    #blessing,
+    #couple,
+    #timeline,
+    #vows {
+      background-image:
+        radial-gradient(ellipse at 4% 12%, rgba(232, 240, 233, 0.48) 0%, transparent 28%),
+        radial-gradient(ellipse at 96% 86%, rgba(240, 237, 246, 0.52) 0%, transparent 30%);
     }
 
     /* Traditional Patola / Bandhani Geometric Trim Pattern */
@@ -60,7 +75,8 @@
       background-color: #F3ECE0;
       background-image:
         repeating-linear-gradient(45deg, rgba(158, 117, 39, 0.35) 0, rgba(158, 117, 39, 0.35) 2px, transparent 2px, transparent 8px),
-        repeating-linear-gradient(-45deg, rgba(181, 90, 66, 0.3) 0, rgba(181, 90, 66, 0.3) 2px, transparent 2px, transparent 8px);
+        repeating-linear-gradient(-45deg, rgba(181, 90, 66, 0.3) 0, rgba(181, 90, 66, 0.3) 2px, transparent 2px, transparent 8px),
+        linear-gradient(90deg, rgba(232, 240, 233, 0.72), rgba(240, 237, 246, 0.72), rgba(247, 231, 233, 0.72));
       border-top: 1px solid rgba(158, 117, 39, 0.45);
       border-bottom: 1px solid rgba(158, 117, 39, 0.45);
     }
@@ -444,7 +460,7 @@
 
     <!-- ==================== 2. SACRED INVOCATION & FAMILY BLESSING BANNER ==================== -->
     <section id="blessing" class="reveal-section py-14 sm:py-20 px-4 relative">
-      <div class="max-w-4xl mx-auto bg-alabaster/95 border border-gold/60 rounded-3xl p-7 sm:p-12 text-center editorial-shadow relative overflow-hidden">
+      <div class="max-w-4xl mx-auto bg-gradient-to-br from-alabaster/95 via-blush/25 to-lavender/35 border border-gold/60 rounded-3xl p-7 sm:p-12 text-center editorial-shadow relative overflow-hidden">
         <div class="pointer-events-none absolute top-4 left-4 text-gold/50 text-xs">❖</div>
         <div class="pointer-events-none absolute top-4 right-4 text-gold/50 text-xs">❖</div>
         <div class="pointer-events-none absolute bottom-4 left-4 text-gold/50 text-xs">❖</div>
@@ -499,7 +515,7 @@
       </div>
 
       <!-- Groom & Bride Editorial Tributes -->
-      <div class="bg-alabaster/95 border border-gold/60 rounded-[2rem] p-6 sm:p-10 editorial-shadow relative overflow-hidden">
+      <div class="bg-gradient-to-br from-alabaster/95 via-sage/35 to-blush/30 border border-gold/60 rounded-[2rem] p-6 sm:p-10 editorial-shadow relative overflow-hidden">
         <div class="pointer-events-none absolute top-4 left-4 text-gold/45 text-xs">❖</div>
         <div class="pointer-events-none absolute top-4 right-4 text-gold/45 text-xs">❖</div>
         <div class="pointer-events-none absolute bottom-4 left-4 text-gold/45 text-xs">❖</div>
@@ -547,7 +563,7 @@
     </section>
 
     <!-- ==================== 4. SCULPTED LIVE COUNTDOWN RIBBON ==================== -->
-    <section id="countdown" class="reveal-section py-14 sm:py-18 px-4 bg-silk/75 border-y border-gold/30 my-8">
+    <section id="countdown" class="reveal-section py-14 sm:py-18 px-4 bg-gradient-to-r from-sage/55 via-silk/65 to-blush/50 border-y border-gold/30 my-8">
       <div class="max-w-4xl mx-auto text-center">
         <p class="font-display uppercase tracking-[0.28em] text-[11px] font-semibold text-terracotta">
           Every Moment Brings Us Closer
@@ -620,7 +636,7 @@
       <!-- Responsive 4-Column Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
         <!-- Column 1: Haldi Ceremony -->
-        <article class="flex flex-col justify-between bg-alabaster/95 border border-gold/55 rounded-3xl p-6 sm:p-7 text-center editorial-shadow hover:-translate-y-1 transition duration-300">
+        <article class="flex flex-col justify-between bg-gradient-to-br from-alabaster/95 via-blush/25 to-peach/35 border border-gold/55 rounded-3xl p-6 sm:p-7 text-center editorial-shadow hover:-translate-y-1 transition duration-300">
           <div>
             <div class="w-12 h-12 mx-auto rounded-full bg-silk border border-gold/60 flex items-center justify-center text-xl shadow-sm mb-4">
               🌼
@@ -645,7 +661,7 @@
         </article>
 
         <!-- Column 2: Ghar Santek -->
-        <article class="flex flex-col justify-between bg-alabaster/95 border border-gold/55 rounded-3xl p-6 sm:p-7 text-center editorial-shadow hover:-translate-y-1 transition duration-300">
+        <article class="flex flex-col justify-between bg-gradient-to-br from-alabaster/95 via-sage/35 to-blush/20 border border-gold/55 rounded-3xl p-6 sm:p-7 text-center editorial-shadow hover:-translate-y-1 transition duration-300">
           <div>
             <div class="w-12 h-12 mx-auto rounded-full bg-silk border border-gold/60 flex items-center justify-center text-xl shadow-sm mb-4">
               🪔
@@ -670,7 +686,7 @@
         </article>
 
         <!-- Column 3: Dandiya Raas -->
-        <article class="flex flex-col justify-between bg-alabaster/95 border border-gold/55 rounded-3xl p-6 sm:p-7 text-center editorial-shadow hover:-translate-y-1 transition duration-300">
+        <article class="flex flex-col justify-between bg-gradient-to-br from-alabaster/95 via-lavender/40 to-sage/25 border border-gold/55 rounded-3xl p-6 sm:p-7 text-center editorial-shadow hover:-translate-y-1 transition duration-300">
           <div>
             <div class="w-12 h-12 mx-auto rounded-full bg-silk border border-gold/60 flex items-center justify-center text-xl shadow-sm mb-4">
               💃
@@ -695,7 +711,7 @@
         </article>
 
         <!-- Column 4: Wedding Lunch & Baarat to Maliadhara -->
-        <article class="flex flex-col justify-between bg-gradient-to-b from-blush/55 via-alabaster to-silk/75 border-2 border-gold/75 rounded-3xl p-6 sm:p-7 text-center editorial-shadow hover:-translate-y-1 transition duration-300">
+        <article class="flex flex-col justify-between bg-gradient-to-br from-blush/55 via-alabaster to-sage/40 border-2 border-gold/75 rounded-3xl p-6 sm:p-7 text-center editorial-shadow hover:-translate-y-1 transition duration-300">
           <div>
             <div class="w-12 h-12 mx-auto rounded-full bg-blush border border-gold flex items-center justify-center text-xl shadow-sm mb-4">
               👑
@@ -722,7 +738,7 @@
     </section>
 
     <!-- ==================== 6. DRESS CODE & FESTIVITY PALETTE ==================== -->
-    <section id="attire" class="reveal-section py-16 sm:py-20 px-4 sm:px-6 bg-silk/65 border-y border-gold/30">
+    <section id="attire" class="reveal-section py-16 sm:py-20 px-4 sm:px-6 bg-gradient-to-r from-sage/55 via-silk/65 to-lavender/55 border-y border-gold/30">
       <div class="max-w-5xl mx-auto">
         <div class="text-center max-w-xl mx-auto mb-12">
           <p class="font-display uppercase tracking-[0.28em] text-[11px] font-semibold text-terracotta">
@@ -738,7 +754,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <!-- Palette Card 1: Haldi -->
-          <div class="bg-alabaster/95 border border-gold/55 rounded-3xl p-6 text-center editorial-shadow">
+          <div class="bg-gradient-to-br from-alabaster/95 via-peach/35 to-blush/30 border border-gold/55 rounded-3xl p-6 text-center editorial-shadow">
             <span class="text-[10px] uppercase tracking-[0.24em] text-terracotta font-semibold">Morning Glow</span>
             <h3 class="font-serif text-2xl font-bold text-espresso mt-1">Haldi &amp; Ghar Santek</h3>
             <p class="font-serif text-base text-taupe mt-2 leading-relaxed">
@@ -752,7 +768,7 @@
           </div>
 
           <!-- Palette Card 2: Dandiya Raas -->
-          <div class="bg-alabaster/95 border border-gold/55 rounded-3xl p-6 text-center editorial-shadow">
+          <div class="bg-gradient-to-br from-alabaster/95 via-lavender/40 to-sage/25 border border-gold/55 rounded-3xl p-6 text-center editorial-shadow">
             <span class="text-[10px] uppercase tracking-[0.24em] text-terracotta font-semibold">Festive Twirl</span>
             <h3 class="font-serif text-2xl font-bold text-espresso mt-1">Dandiya Raas Night</h3>
             <p class="font-serif text-base text-taupe mt-2 leading-relaxed">
@@ -766,7 +782,7 @@
           </div>
 
           <!-- Palette Card 3: Wedding & Baarat -->
-          <div class="bg-alabaster/95 border border-gold/55 rounded-3xl p-6 text-center editorial-shadow">
+          <div class="bg-gradient-to-br from-alabaster/95 via-blush/40 to-peach/30 border border-gold/55 rounded-3xl p-6 text-center editorial-shadow">
             <span class="text-[10px] uppercase tracking-[0.24em] text-terracotta font-semibold">Royal Elegance</span>
             <h3 class="font-serif text-2xl font-bold text-espresso mt-1">Wedding &amp; Baarat</h3>
             <p class="font-serif text-base text-taupe mt-2 leading-relaxed">
