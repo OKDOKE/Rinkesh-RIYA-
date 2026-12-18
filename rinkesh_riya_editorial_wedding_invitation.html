@@ -269,6 +269,14 @@
       transform: rotate(180deg);
     }
 
+    .mobile-nav-links {
+      scrollbar-width: none;
+    }
+
+    .mobile-nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 7px;
@@ -460,6 +468,15 @@
           <button id="showerPetalsBtn" type="button" class="px-4 py-1.5 rounded-full bg-blush/85 hover:bg-blush border border-gold/55 text-espresso text-xs font-medium tracking-wide transition active:scale-95 cursor-pointer">
             Shower Petals ✿
           </button>
+        </div>
+      </div>
+      <div class="mobile-nav-links md:hidden overflow-x-auto border-t border-gold/15 px-4 py-2.5">
+        <div class="flex w-max items-center gap-6 text-[10px] uppercase tracking-[0.16em] text-taupe font-medium">
+          <a href="#top" class="shrink-0 hover:text-terracotta transition">Invitation</a>
+          <a href="#blessing" class="shrink-0 hover:text-terracotta transition">Blessings</a>
+          <a href="#couple" class="shrink-0 hover:text-terracotta transition">The Couple</a>
+          <a href="#countdown" class="shrink-0 hover:text-terracotta transition">Countdown</a>
+          <a href="#timeline" class="shrink-0 hover:text-terracotta transition">Festivities</a>
         </div>
       </div>
     </nav>
