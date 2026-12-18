@@ -85,6 +85,53 @@
       border-radius: 9999px 9999px 1.75rem 1.75rem;
     }
 
+    .couple-photo-backdrop {
+      position: absolute;
+      inset: -28px -34px -18px;
+      border-radius: 50% 50% 46% 46%;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.92) 0 20%, rgba(250, 243, 227, 0.78) 32%, transparent 58%),
+        radial-gradient(ellipse at 50% 58%, rgba(235, 194, 199, 0.7), transparent 54%),
+        radial-gradient(ellipse at 50% 42%, rgba(227, 168, 43, 0.28), transparent 68%);
+      filter: drop-shadow(0 18px 28px rgba(158, 117, 39, 0.16));
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .couple-photo-backdrop::before,
+    .couple-photo-backdrop::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .couple-photo-backdrop::before {
+      inset: 22px 15px 10px;
+      border: 1px solid rgba(158, 117, 39, 0.38);
+      box-shadow:
+        inset 0 0 0 7px rgba(250, 243, 227, 0.58),
+        inset 0 0 0 8px rgba(158, 117, 39, 0.14);
+    }
+
+    .couple-photo-backdrop::after {
+      width: 76%;
+      height: 76%;
+      left: 12%;
+      top: 9%;
+      border: 1px dashed rgba(158, 117, 39, 0.32);
+      animation: slowSpin 55s linear infinite;
+    }
+
+    .couple-portrait-mat {
+      background:
+        linear-gradient(145deg, rgba(250, 243, 227, 0.98), rgba(243, 236, 224, 0.96) 52%, rgba(235, 194, 199, 0.72));
+      box-shadow:
+        0 28px 70px -15px rgba(39, 30, 25, 0.38),
+        0 0 0 5px rgba(250, 243, 227, 0.82),
+        0 0 0 7px rgba(158, 117, 39, 0.58);
+    }
+
     /* Shimmering Burnished Gold Calligraphy */
     .gold-calligraphy {
       background: linear-gradient(125deg, #7E5A17 0%, #B88B32 30%, #B55A42 52%, #B88B32 75%, #7E5A17 100%);
@@ -432,11 +479,16 @@
 
         <!-- SINGLE GRAND ARCHED COUPLE FRAME AT THE TOP -->
         <div class="relative w-full max-w-[300px] sm:max-w-[360px] mx-auto animate-float">
-          <!-- Soft Warm Aura Behind Frame -->
-          <div class="absolute -inset-4 bg-gradient-to-b from-blush via-gold-pale/50 to-silk rounded-full blur-2xl animate-aura -z-10"></div>
+          <!-- Ornamental Halo Behind the Portrait -->
+          <div class="couple-photo-backdrop -z-10" aria-hidden="true">
+            <span class="absolute left-1/2 top-[7%] -translate-x-1/2 text-gold/75 text-sm">❖</span>
+            <span class="absolute left-[11%] top-1/2 -translate-y-1/2 text-gold/55 text-xs">✦</span>
+            <span class="absolute right-[11%] top-1/2 -translate-y-1/2 text-gold/55 text-xs">✦</span>
+            <span class="absolute left-1/2 bottom-[5%] -translate-x-1/2 text-gold/75 text-sm">❖</span>
+          </div>
 
-          <!-- Outer Double Gold & Silk Matting Arch -->
-          <div class="relative p-2.5 sm:p-3.5 bg-gradient-to-b from-alabaster via-silk to-blush/50 border-2 border-gold/80 grand-top-arch frame-halo">
+          <!-- Outer Gold & Silk Matting Arch -->
+          <div class="couple-portrait-mat relative p-2.5 sm:p-3.5 border-2 border-gold/80 grand-top-arch frame-halo">
             <!-- Corner Lotus Filigree Accents -->
             <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-alabaster px-2.5 py-0.5 rounded-full border border-gold/60 text-gold text-xs shadow-sm z-20">
               ❖
