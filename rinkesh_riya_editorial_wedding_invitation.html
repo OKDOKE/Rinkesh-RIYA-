@@ -283,7 +283,9 @@
 
     /* Envelope Video Intro Overlay & Clean Pop-Up Website Reveal */
     #introOverlay {
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+      transition:
+        opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 1.1s;
     }
 
     #introOverlay.intro-dismissed {
@@ -295,16 +297,24 @@
     #mainInvitation {
       width: 100%;
       opacity: 0;
-      transform: scale(0.95);
+      transform: translateY(16px);
       transform-origin: center top;
       transition:
-        transform 0.85s cubic-bezier(0.16, 1.12, 0.3, 1),
-        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #mainInvitation.site-revealed {
       opacity: 1;
-      transform: none;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #introOverlay,
+      #mainInvitation {
+        transition-duration: 0.01ms;
+        transition-delay: 0ms;
+      }
     }
 
     @keyframes goldenPulseRing {
