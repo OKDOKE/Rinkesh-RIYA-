@@ -289,17 +289,90 @@
       border-radius: 9999px;
     }
 
-    /* Envelope Video Intro Overlay & Clean Pop-Up Website Reveal */
+    /* Full-screen video intro & clean invitation reveal */
     #introOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      overflow: hidden;
+      isolation: isolate;
+      background: #17110f;
       transition:
-        opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0s linear 1.1s;
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s;
+    }
+
+    #introOverlay::after {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(to bottom, rgb(0 0 0 / 20%), transparent 45%, rgb(0 0 0 / 65%));
+      content: "";
+      pointer-events: none;
+    }
+
+    #introVideo {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      background: #17110f;
+    }
+
+    #tapToPlayOverlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #tapToPlayOverlay:not(.hidden) {
+      display: flex;
+    }
+
+    #introProgressTrack {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 30;
+      height: 4px;
+      background: rgb(255 255 255 / 15%);
+    }
+
+    #introProgressBar {
+      height: 100%;
+      background: linear-gradient(to right, #f3ece0, #d8b25c, #b88b32);
+    }
+
+    .intro-controls {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding:
+        1rem
+        max(1rem, env(safe-area-inset-right))
+        max(1.25rem, env(safe-area-inset-bottom))
+        max(1rem, env(safe-area-inset-left));
     }
 
     #introOverlay.intro-dismissed {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+      transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.9s;
     }
 
     #mainInvitation {
@@ -337,95 +410,82 @@
 </head>
 <body class="text-espresso font-sans antialiased overflow-x-hidden selection:bg-blush selection:text-espresso">
 
-  <!-- ==================== CENTERED ENVELOPE VIDEO INTRO OVERLAY ('RINKESH 4.mp4') ==================== -->
-  <div id="introOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-[#FAF7F2]/94 backdrop-blur-md overflow-hidden" role="dialog" aria-label="Rinkesh and Riya Wedding Envelope Intro">
-    <!-- Warm Rose-Gold, Blush & Ivory Ambient Backdrop Around the Centered Video Card -->
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(247,231,233,0.92)_0%,_rgba(243,236,224,0.88)_52%,_rgba(197,158,71,0.18)_100%)] pointer-events-none"></div>
+  <!-- ==================== FULL-SCREEN ENVELOPE VIDEO INTRO ==================== -->
+  <div id="introOverlay" class="fixed inset-0 z-50 overflow-hidden bg-[#17110f]" role="dialog" aria-modal="true" aria-label="Rinkesh and Riya Wedding Envelope Intro">
+    <video
+      id="introVideo"
+      src="RINKESH 4.mp4"
+      autoplay
+      muted
+      playsinline
+      preload="auto"
+    ></video>
 
-    <!-- Outer Decorative Frame Border in Viewport -->
-    <div class="pointer-events-none absolute inset-4 sm:inset-7 rounded-3xl border border-gold/30 z-10"></div>
+    <!-- Interactive Autoplay / Unmute Fallback Overlay -->
+    <div id="tapToPlayOverlay" class="hidden absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#17110f]/65 backdrop-blur-sm px-4 text-center">
+      <div class="bg-[#2A1E1A]/90 border border-gold-pale/60 rounded-2xl px-6 py-5 max-w-xs shadow-2xl">
+        <p class="font-display text-[10px] uppercase tracking-[0.26em] text-gold-pale mb-1.5">
+          Royal Wedding Invitation
+        </p>
+        <h2 class="script-name font-script text-3xl sm:text-4xl text-[#FAF7F2] mb-3.5">
+          Rinkesh &amp; Riya
+        </h2>
+        <button
+          id="tapToOpenBtn"
+          type="button"
+          class="pulse-gold-btn px-5 py-2.5 rounded-full bg-gradient-to-r from-[#B88B32] via-[#D8B25C] to-[#B88B32] text-espresso font-display text-[11px] font-bold uppercase tracking-[0.2em] shadow-xl transition hover:scale-105 active:scale-95 cursor-pointer"
+        >
+          ✦ Tap to Open Invitation ✦
+        </button>
+      </div>
+    </div>
 
-    <!-- Centered Royal Gold-Bordered Video Card Frame -->
-    <div class="relative z-20 w-full max-w-xl md:max-w-2xl rounded-[1.75rem] bg-[#2A1E1A] p-2.5 sm:p-3.5 border-2 border-gold/75 shadow-[0_28px_70px_-15px_rgba(39,30,25,0.42),0_0_0_6px_rgba(243,236,224,0.78)]">
-      <!-- Inner 16:9 Video Container -->
-      <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#241915] border border-gold-pale/35">
-        <video
-          id="introVideo"
-          src="RINKESH 4.mp4"
-          autoplay
-          muted
-          playsinline
-          preload="auto"
-          class="w-full h-full object-contain"
-        ></video>
+    <!-- Subtle full-width progress line -->
+    <div id="introProgressTrack" class="absolute bottom-0 inset-x-0 h-1 bg-white/15 z-30">
+      <div id="introProgressBar" class="h-full w-0 bg-gradient-to-r from-gold-pale via-gold-light to-terracotta transition-[width] duration-150 ease-linear"></div>
+    </div>
 
-        <!-- Interactive Autoplay / Unmute Fallback Overlay -->
-        <div id="tapToPlayOverlay" class="hidden absolute inset-0 z-25 flex flex-col items-center justify-center bg-[#2A1E1A]/65 backdrop-blur-xs px-4 text-center">
-          <div class="bg-[#2A1E1A]/90 border border-gold-pale/60 rounded-2xl px-6 py-5 max-w-xs shadow-2xl">
-            <p class="font-display text-[10px] uppercase tracking-[0.26em] text-gold-pale mb-1.5">
-              Royal Wedding Invitation
-            </p>
-            <h2 class="script-name font-script text-3xl sm:text-4xl text-[#FAF7F2] mb-3.5">
-              Rinkesh &amp; Riya
-            </h2>
-            <button
-              id="tapToOpenBtn"
-              type="button"
-              class="pulse-gold-btn px-5 py-2.5 rounded-full bg-gradient-to-r from-[#B88B32] via-[#D8B25C] to-[#B88B32] text-espresso font-display text-[11px] font-bold uppercase tracking-[0.2em] shadow-xl transition hover:scale-105 active:scale-95 cursor-pointer"
-            >
-              ✦ Tap to Open Invitation ✦
-            </button>
-          </div>
-        </div>
-
-        <!-- Subtle Bottom Progress Line Inside Video Card -->
-        <div class="absolute bottom-0 inset-x-0 h-1 bg-white/15 z-30">
-          <div id="introProgressBar" class="h-full w-0 bg-gradient-to-r from-gold-pale via-gold-light to-terracotta transition-[width] duration-150 ease-linear"></div>
-        </div>
+    <!-- Video controls float over the lower edge of the full-screen video -->
+    <div class="intro-controls absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="font-display text-xs font-semibold tracking-[0.22em] text-gold-pale">R &amp; R</span>
+        <span class="text-gold-light text-[10px]">✦</span>
+        <span class="font-serif italic text-xs sm:text-sm text-[#FAF7F2]/90">26th January 2027</span>
       </div>
 
-      <!-- Compact Control Bar Underneath Video Inside the Royal Card -->
-      <div class="mt-2.5 px-2 pb-0.5 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="font-display text-xs font-semibold tracking-[0.22em] text-gold-pale">R &amp; R</span>
-          <span class="text-gold-light text-[10px]">✦</span>
-          <span class="font-serif italic text-xs sm:text-sm text-[#FAF7F2]/85">26th January 2027</span>
-        </div>
+      <div class="flex items-center gap-2">
+        <label
+          id="introVideoFallbackLabel"
+          for="introVideoFileInput"
+          class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/35 hover:bg-black/55 text-gold-pale border border-gold-pale/50 text-[10px] uppercase tracking-[0.16em] cursor-pointer transition"
+        >
+          <span>Load Video</span>
+        </label>
+        <input id="introVideoFileInput" type="file" accept="video/*" class="hidden" />
 
-        <div class="flex items-center gap-2">
-          <label
-            id="introVideoFallbackLabel"
-            for="introVideoFileInput"
-            class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-gold-pale border border-gold-pale/40 text-[10px] uppercase tracking-[0.16em] cursor-pointer transition"
-          >
-            <span>Load Video</span>
-          </label>
-          <input id="introVideoFileInput" type="file" accept="video/*" class="hidden" />
+        <button
+          id="introMuteBtn"
+          type="button"
+          aria-label="Toggle Intro Sound"
+          class="w-9 h-9 rounded-full bg-black/35 hover:bg-black/55 text-gold-pale border border-gold-pale/50 flex items-center justify-center transition active:scale-95 cursor-pointer"
+          title="Unmute / Mute Intro"
+        >
+          <svg id="muteIconOff" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+          <svg id="muteIconOn" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+        </button>
 
-          <button
-            id="introMuteBtn"
-            type="button"
-            aria-label="Toggle Intro Sound"
-            class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-gold-pale border border-gold-pale/40 flex items-center justify-center transition active:scale-95 cursor-pointer"
-            title="Unmute / Mute Intro"
-          >
-            <svg id="muteIconOff" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
-            </svg>
-            <svg id="muteIconOn" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-            </svg>
-          </button>
-
-          <button
-            id="skipIntroBtn"
-            type="button"
-            class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-gold text-gold-pale hover:text-espresso border border-gold-pale/55 text-[11px] uppercase tracking-[0.18em] font-medium transition active:scale-95 cursor-pointer"
-          >
-            Skip Intro &rsaquo;
-          </button>
-        </div>
+        <button
+          id="skipIntroBtn"
+          type="button"
+          class="px-4 py-2 rounded-full bg-black/35 hover:bg-gold text-gold-pale hover:text-espresso border border-gold-pale/55 text-[11px] uppercase tracking-[0.18em] font-medium transition active:scale-95 cursor-pointer"
+        >
+          Skip Intro &rsaquo;
+        </button>
       </div>
     </div>
   </div>
