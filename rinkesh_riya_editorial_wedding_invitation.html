@@ -153,6 +153,65 @@
         0 4px 14px -4px rgba(39, 30, 25, 0.04);
     }
 
+    .countdown-frame {
+      position: relative;
+      padding: 11px;
+      border-radius: 2rem;
+      background:
+        linear-gradient(135deg, rgba(229, 210, 174, 0.95), rgba(158, 117, 39, 0.82), rgba(235, 194, 199, 0.72), rgba(158, 117, 39, 0.86));
+      box-shadow:
+        0 24px 55px -18px rgba(158, 117, 39, 0.34),
+        0 8px 22px -10px rgba(39, 30, 25, 0.18);
+    }
+
+    .countdown-frame::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(250, 243, 227, 0.92);
+      border-radius: calc(2rem - 5px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .countdown-frame::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(158, 117, 39, 0.42);
+      border-radius: calc(2rem - 10px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .countdown-canvas {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.55rem;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.96), transparent 48%),
+        linear-gradient(135deg, rgba(250, 243, 227, 0.98), rgba(243, 236, 224, 0.96));
+    }
+
+    .countdown-canvas::before,
+    .countdown-canvas::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 70px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(158, 117, 39, 0.48));
+    }
+
+    .countdown-canvas::before {
+      left: -42px;
+    }
+
+    .countdown-canvas::after {
+      right: -42px;
+      transform: rotate(180deg);
+    }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 7px;
@@ -557,8 +616,14 @@
         </h2>
 
         <!-- Sculpted Horizontal Countdown Ribbon -->
-        <div class="bg-alabaster/95 border border-gold/60 rounded-3xl p-5 sm:p-8 editorial-shadow max-w-3xl mx-auto">
-          <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gold/30">
+        <div class="countdown-frame max-w-3xl mx-auto">
+          <span class="pointer-events-none absolute -top-2 left-1/2 z-10 -translate-x-1/2 rounded-full border border-gold/50 bg-alabaster px-3 py-1 text-[10px] text-gold shadow-sm" aria-hidden="true">✦</span>
+          <div class="countdown-canvas px-4 py-5 sm:px-7 sm:py-7">
+            <span class="pointer-events-none absolute left-3 top-3 z-[3] text-gold/55 text-xs" aria-hidden="true">❖</span>
+            <span class="pointer-events-none absolute right-3 top-3 z-[3] text-gold/55 text-xs" aria-hidden="true">❖</span>
+            <span class="pointer-events-none absolute bottom-3 left-3 z-[3] text-gold/55 text-xs" aria-hidden="true">❖</span>
+            <span class="pointer-events-none absolute bottom-3 right-3 z-[3] text-gold/55 text-xs" aria-hidden="true">❖</span>
+            <div class="relative z-[3] grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gold/30">
             <!-- Days -->
             <div class="py-3 sm:py-1 px-4 flex flex-col items-center">
               <span id="cdDays" class="font-serif text-4xl sm:text-6xl font-bold gold-calligraphy tabular-nums">00</span>
@@ -587,6 +652,7 @@
           <!-- Celebration Message When Timer Reaches Zero -->
           <div id="celebrationBanner" class="hidden mt-5 pt-4 border-t border-gold/30 font-serif text-2xl font-semibold text-terracotta">
             ✨ Shubh Vivah! Today Rinkesh &amp; Riya Begin Their Forever! ✨
+          </div>
           </div>
         </div>
 
