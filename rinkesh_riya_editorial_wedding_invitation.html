@@ -1765,7 +1765,7 @@
       text-align: left;
     }
 
-    .hero-copy > p:first-child {
+    .hero-copy > p:first-of-type {
       max-width: 470px;
       margin: 0 0 24px;
       color: #5e564b !important;
@@ -2287,7 +2287,7 @@
         text-align: center;
       }
 
-      .hero-copy > p:first-child {
+      .hero-copy > p:first-of-type {
         margin: 0 auto 20px;
         font-size: 1.34rem !important;
       }
@@ -2478,7 +2478,7 @@
       color: #a76f35;
     }
 
-    .hero-copy > p:first-child {
+    .hero-copy > p:first-of-type {
       color: #624950 !important;
     }
 
@@ -2693,7 +2693,7 @@
         margin-top: 18px !important;
       }
 
-      .hero-copy > p:first-child {
+      .hero-copy > p:first-of-type {
         margin-bottom: 14px;
         font-size: 1.2rem !important;
       }
@@ -2921,7 +2921,7 @@
       color: #d6ad5c;
     }
 
-    .hero-copy > p:first-child {
+    .hero-copy > p:first-of-type {
       color: #f4ecde !important;
     }
 
@@ -3081,10 +3081,10 @@
       display: block !important;
       position: fixed;
       inset: 0;
-      z-index: 20;
+      z-index: 2;
       width: 100%;
       height: 100%;
-      opacity: 0.9;
+      opacity: 0.88;
       pointer-events: none;
     }
 
@@ -3199,7 +3199,7 @@
         margin-top: 12px !important;
       }
 
-      .hero-copy > p:first-child {
+      .hero-copy > p:first-of-type {
         margin-bottom: 10px;
       }
 
@@ -3224,10 +3224,15 @@
       --wedding-gold: #b88735;
     }
 
-    body,
-    #mainInvitation {
+    body {
       background: var(--wedding-paper) !important;
       color: var(--wedding-ink);
+    }
+
+    #mainInvitation {
+      position: relative;
+      z-index: 3;
+      background: transparent !important;
     }
 
     nav,
@@ -3268,7 +3273,7 @@
       color: #b55a42;
     }
 
-    .hero-copy > p:first-child {
+    .hero-copy > p:first-of-type {
       color: var(--wedding-ink) !important;
     }
 
@@ -3282,6 +3287,25 @@
     .hero-copy > div.flex {
       width: 100% !important;
       justify-content: center !important;
+    }
+
+    #top .hero-copy > h1 {
+      margin: 0 0 18px;
+      color: var(--wedding-maroon) !important;
+      font-size: clamp(2.8rem, 5vw, 4.2rem) !important;
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      text-wrap: balance;
+      white-space: normal;
+    }
+
+    @media (max-width: 767px) {
+      #top .hero-copy > h1 {
+        margin-bottom: 12px;
+        font-size: clamp(2.2rem, 9vw, 3rem) !important;
+        text-align: center;
+      }
     }
 
     .hero-copy > p:last-of-type {
@@ -3422,19 +3446,19 @@
       min-width: 0;
       scroll-snap-align: start;
       scroll-snap-stop: always;
-      animation: eventCardFloat 5.4s ease-in-out infinite;
+      animation: eventCardFloat 6.4s ease-in-out infinite;
     }
 
     #eventCarousel > article:nth-child(2) {
-      animation-delay: 0.8s;
+      animation-delay: 0.9s;
     }
 
     #eventCarousel > article:nth-child(3) {
-      animation-delay: 1.6s;
+      animation-delay: 1.8s;
     }
 
     #eventCarousel > article:nth-child(4) {
-      animation-delay: 2.4s;
+      animation-delay: 2.7s;
     }
 
     @keyframes eventCardFloat {
@@ -3444,7 +3468,7 @@
       }
 
       50% {
-        transform: translateY(-6px);
+        transform: translateY(-5px);
       }
     }
 
@@ -3537,6 +3561,7 @@
 
       #eventCarousel > article {
         animation: none;
+        transition: none;
       }
     }
   </style>
@@ -3737,16 +3762,13 @@
             </div>
           </div>
 
-          <!-- Couple Names Below the Frame -->
-          <div class="mt-4 sm:mt-5 relative z-20 px-1 text-center">
-            <h1 class="script-name font-script text-3xl sm:text-5xl md:text-6xl gold-calligraphy leading-tight max-w-full drop-shadow-sm select-none">
-              Rinkesh <span class="text-2xl sm:text-3xl text-terracotta font-serif italic mx-1">&amp;</span> Riya
-            </h1>
-          </div>
         </div>
 
         <!-- Editorial Invitation Subtitle & Date -->
         <div class="hero-copy mt-5 max-w-xl mx-auto">
+          <h1 class="script-name font-script text-3xl sm:text-5xl md:text-6xl gold-calligraphy leading-tight max-w-full drop-shadow-sm select-none">
+            Rinkesh <span class="text-2xl sm:text-3xl text-terracotta font-serif italic mx-1">&amp;</span> Riya
+          </h1>
           <p class="font-serif italic text-xl sm:text-2xl text-taupe leading-relaxed">
             With our families, we invite you to celebrate the wedding of Rinkesh &amp; Riya.
           </p>
