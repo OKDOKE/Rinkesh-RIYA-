@@ -1335,6 +1335,233 @@
       }
     }
 
+    /* Handcrafted wedding props and bespoke editorial composition */
+    #top {
+      position: relative;
+    }
+
+    .heritage-corner {
+      position: absolute;
+      top: 104px;
+      z-index: 6;
+      width: 138px;
+      height: 168px;
+      color: #9e7527;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    .heritage-corner svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .heritage-corner-left {
+      left: -12px;
+    }
+
+    .heritage-corner-right {
+      right: -12px;
+    }
+
+    .hanging-floral-garland {
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      z-index: 8;
+      width: min(520px, calc(100vw - 40px));
+      height: 54px;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .garland-line {
+      position: absolute;
+      left: 2%;
+      right: 2%;
+      top: 13px;
+      height: 24px;
+      border-top: 1px solid rgba(158, 117, 39, 0.48);
+      border-radius: 50%;
+    }
+
+    .garland-flower {
+      position: absolute;
+      top: 6px;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(158, 117, 39, 0.28);
+      border-radius: 50%;
+      background: #fffaf0;
+      color: #b55a42;
+      box-shadow: 0 7px 16px rgba(158, 117, 39, 0.12);
+      font-size: 9px;
+    }
+
+    .flower-one { left: 12%; }
+    .flower-two { left: 30%; color: #b88b32; }
+    .flower-three { left: 49%; transform: scale(1.18); }
+    .flower-four { right: 30%; color: #b88b32; }
+    .flower-five { right: 12%; }
+
+    #blessing {
+      position: relative;
+    }
+
+    #blessing::before,
+    #blessing::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      width: 150px;
+      height: 150px;
+      border: 1px solid rgba(197, 158, 71, 0.22);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    #blessing::before {
+      left: 8px;
+      bottom: 18px;
+      border-right-color: transparent;
+      border-bottom-color: transparent;
+      transform: rotate(-18deg);
+    }
+
+    #blessing::after {
+      right: 8px;
+      top: 18px;
+      border-left-color: transparent;
+      border-top-color: transparent;
+      transform: rotate(-18deg);
+    }
+
+    #couple h3 {
+      position: relative;
+      display: inline-block;
+    }
+
+    #couple h3::after {
+      content: "";
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      bottom: 2px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c59e47, transparent);
+    }
+
+    #timeline > div:last-child {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #timeline article {
+      min-height: 390px;
+    }
+
+    #timeline article:nth-child(odd) {
+      transform: translateY(10px);
+    }
+
+    #timeline article:nth-child(even) {
+      transform: translateY(-10px);
+    }
+
+    #timeline article:nth-child(odd):hover,
+    #timeline article:nth-child(even):hover {
+      transform: translateY(-18px);
+    }
+
+    #timeline article::after {
+      content: "";
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      right: -26px;
+      bottom: -26px;
+      border: 1px solid rgba(158, 117, 39, 0.30);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 8px rgba(255, 255, 255, 0.12),
+        0 0 0 9px rgba(158, 117, 39, 0.12);
+    }
+
+    footer {
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before,
+    footer::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(231, 214, 176, 0.10);
+      border-radius: 50%;
+    }
+
+    footer::before {
+      left: -130px;
+      top: 60px;
+    }
+
+    footer::after {
+      right: -130px;
+      bottom: 60px;
+    }
+
+    @media (max-width: 767px) {
+      .heritage-corner {
+        top: 92px;
+        width: 92px;
+        height: 112px;
+        opacity: 0.48;
+      }
+
+      .heritage-corner-left {
+        left: -38px;
+      }
+
+      .heritage-corner-right {
+        right: -38px;
+      }
+
+      .hanging-floral-garland {
+        top: 18px;
+        width: calc(100vw - 28px);
+      }
+
+      .garland-line {
+        top: 10px;
+      }
+
+      .garland-flower {
+        top: 4px;
+        width: 18px;
+        height: 18px;
+        font-size: 8px;
+      }
+
+      #timeline > div:last-child {
+        grid-template-columns: 1fr;
+      }
+
+      #timeline article,
+      #timeline article:nth-child(odd),
+      #timeline article:nth-child(even) {
+        transform: none;
+      }
+
+      #blessing::before,
+      #blessing::after {
+        width: 110px;
+        height: 110px;
+      }
+    }
+
   </style>
 </head>
 <body class="text-espresso font-sans antialiased overflow-x-hidden selection:bg-blush selection:text-espresso">
@@ -1472,6 +1699,38 @@
 
     <!-- ==================== 1. SINGLE HERO FRAME AT THE VERY TOP ==================== -->
     <header id="top" class="relative pt-8 pb-16 sm:pt-12 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+      <div class="heritage-corner heritage-corner-left" aria-hidden="true">
+        <svg viewBox="0 0 180 220" fill="none">
+          <path d="M12 208C18 142 54 76 168 14" stroke="currentColor" stroke-width="1.2" opacity=".72"/>
+          <path d="M31 169C45 153 63 148 81 151C68 165 51 171 31 169ZM54 126C70 111 88 107 106 112C91 125 74 130 54 126ZM79 91C94 78 112 75 129 80C115 92 98 96 79 91ZM112 61C125 50 141 48 156 53C144 63 129 67 112 61Z" fill="currentColor" opacity=".42"/>
+          <circle cx="25" cy="188" r="7" fill="#B55A42" opacity=".72"/>
+          <circle cx="43" cy="149" r="5" fill="#C59E47" opacity=".82"/>
+          <circle cx="67" cy="112" r="6" fill="#B55A42" opacity=".68"/>
+          <circle cx="96" cy="78" r="5" fill="#C59E47" opacity=".82"/>
+          <circle cx="130" cy="47" r="4" fill="#B55A42" opacity=".68"/>
+        </svg>
+      </div>
+      <div class="heritage-corner heritage-corner-right" aria-hidden="true">
+        <svg viewBox="0 0 180 220" fill="none">
+          <path d="M168 208C162 142 126 76 12 14" stroke="currentColor" stroke-width="1.2" opacity=".72"/>
+          <path d="M149 169C135 153 117 148 99 151C112 165 129 171 149 169ZM126 126C110 111 92 107 74 112C89 125 106 130 126 126ZM101 91C86 78 68 75 51 80C65 92 82 96 101 91ZM68 61C55 50 39 48 24 53C36 63 51 67 68 61Z" fill="currentColor" opacity=".42"/>
+          <circle cx="155" cy="188" r="7" fill="#B55A42" opacity=".72"/>
+          <circle cx="137" cy="149" r="5" fill="#C59E47" opacity=".82"/>
+          <circle cx="113" cy="112" r="6" fill="#B55A42" opacity=".68"/>
+          <circle cx="84" cy="78" r="5" fill="#C59E47" opacity=".82"/>
+          <circle cx="50" cy="47" r="4" fill="#B55A42" opacity=".68"/>
+        </svg>
+      </div>
+
+      <div class="hanging-floral-garland" aria-hidden="true">
+        <span class="garland-line"></span>
+        <span class="garland-flower flower-one">✿</span>
+        <span class="garland-flower flower-two">✦</span>
+        <span class="garland-flower flower-three">❀</span>
+        <span class="garland-flower flower-four">✦</span>
+        <span class="garland-flower flower-five">✿</span>
+      </div>
+
       <!-- Decorative Marigold & Mango-Leaf Toran Garland Across Top -->
       <div class="max-w-4xl mx-auto mb-6 opacity-90 pointer-events-none" aria-hidden="true">
         <svg class="w-full h-10 sm:h-12" viewBox="0 0 800 60" fill="none" preserveAspectRatio="none">
