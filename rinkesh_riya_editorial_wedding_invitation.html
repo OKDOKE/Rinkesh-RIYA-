@@ -3584,6 +3584,14 @@
       background: var(--wedding-cream);
     }
 
+    #mainInvitation {
+      z-index: auto;
+    }
+
+    #petalCanvas {
+      z-index: 20;
+    }
+
     .patola-border {
       height: 3px;
       border: 0;
@@ -5150,9 +5158,7 @@
         requestAnimationFrame(renderCanvas);
       }
 
-      window.onload = function () {
-        renderCanvas();
-      };
+      requestAnimationFrame(renderCanvas);
 
       document.addEventListener('click', function (e) {
         triggerPetalBurst(e.clientX, e.clientY, 14);
