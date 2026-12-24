@@ -26,7 +26,7 @@
 
   <!-- Custom Luminous Editorial Palette & Typography -->
   <script>
-    tailwind.config = {
+    if (window.tailwind) tailwind.config = {
       theme: {
         extend: {
           colors: {
@@ -430,6 +430,461 @@
 
     .pulse-gold-btn {
       animation: goldenPulseRing 2.4s infinite;
+    }
+
+    /* CDN-independent presentation fallback:
+       Keeps the invitation polished when Tailwind or web fonts load slowly. */
+    :root {
+      --alabaster: #FAF7F2;
+      --silk: #F3ECE0;
+      --gold: #9E7527;
+      --gold-light: #C59E47;
+      --terracotta: #B55A42;
+      --espresso: #271E19;
+      --taupe: #5B4D44;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      max-width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 280px;
+      color: var(--espresso);
+      font-family: "Plus Jakarta Sans", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    img,
+    svg,
+    video,
+    canvas {
+      max-width: 100%;
+    }
+
+    #petalCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #toastBanner {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 50;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .pointer-events-none {
+      pointer-events: none !important;
+    }
+
+    #toastBanner.opacity-0 {
+      opacity: 0 !important;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 247, 242, 0.94);
+      border-bottom: 1px solid rgba(158, 117, 39, 0.25);
+      backdrop-filter: blur(12px);
+    }
+
+    nav > div:first-child {
+      max-width: 1120px;
+      margin-inline: auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    nav button {
+      border: 1px solid rgba(158, 117, 39, 0.45);
+      border-radius: 999px;
+      background: rgba(243, 236, 224, 0.9);
+      color: var(--espresso);
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    .mobile-nav-links {
+      overflow-x: auto;
+      border-top: 1px solid rgba(158, 117, 39, 0.15);
+      padding: 8px 16px 10px;
+    }
+
+    .mobile-nav-links > div {
+      min-width: max-content;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--taupe);
+    }
+
+    #top {
+      position: relative;
+      overflow: hidden;
+      padding: 28px 16px 56px;
+      text-align: center;
+    }
+
+    #top > div.relative.z-10 {
+      position: relative;
+      z-index: 10;
+      max-width: 920px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #top .grand-top-arch {
+      border-radius: 9999px 9999px 28px 28px;
+    }
+
+    #top .couple-portrait-mat {
+      width: min(300px, calc(100vw - 48px));
+      margin-inline: auto;
+    }
+
+    #top .couple-portrait-mat + .mt-4 {
+      margin-top: 16px;
+    }
+
+    #top .script-name {
+      font-family: "Great Vibes", "Brush Script MT", cursive;
+      font-size: clamp(2.2rem, 11vw, 3.75rem);
+      white-space: nowrap;
+    }
+
+    #top .script-name span {
+      display: inline;
+      font-size: 0.72em;
+    }
+
+    #top > div.relative.z-10 > div.mt-5 {
+      width: min(620px, 100%);
+      margin-top: 20px;
+    }
+
+    #top > div.relative.z-10 > div.mt-5 > p:first-child {
+      max-width: 580px;
+      margin-inline: auto;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.05rem, 4.5vw, 1.35rem);
+      line-height: 1.55;
+      color: var(--taupe);
+    }
+
+    #top > div.relative.z-10 > div.mt-5 > div.flex {
+      width: 100%;
+      min-height: 64px;
+      margin: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #top > div.relative.z-10 > div.mt-5 > div.flex > span:nth-child(3) {
+      max-width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border: 1px solid rgba(158, 117, 39, 0.62);
+      border-radius: 999px;
+      background: rgba(255, 244, 194, 0.94);
+      box-shadow: 0 8px 24px rgba(158, 117, 39, 0.15);
+      color: var(--espresso);
+      font-size: clamp(0.78rem, 3.2vw, 1.15rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+
+    #top > div.relative.z-10 > div.mt-5 > p:last-child {
+      margin: 0;
+      font-size: clamp(0.95rem, 3.8vw, 1.15rem);
+      line-height: 1.5;
+    }
+
+    #blessing,
+    #couple,
+    #countdown,
+    #timeline {
+      width: 100%;
+      max-width: 1120px;
+      margin-inline: auto;
+    }
+
+    #blessing {
+      padding: 56px 16px;
+    }
+
+    #blessing > div,
+    #couple > div:last-child,
+    footer > div,
+    #timeline > div:first-child {
+      max-width: 920px;
+      margin-inline: auto;
+    }
+
+    #blessing > div {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(158, 117, 39, 0.6);
+      border-radius: 24px;
+      background: rgba(250, 247, 242, 0.96);
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(158, 117, 39, 0.12);
+    }
+
+    #couple {
+      padding: 48px 16px;
+    }
+
+    #couple > div:last-child {
+      border: 1px solid rgba(158, 117, 39, 0.55);
+      border-radius: 24px;
+      background: rgba(250, 247, 242, 0.96);
+      padding: 24px 16px;
+      box-shadow: 0 16px 40px rgba(158, 117, 39, 0.10);
+    }
+
+    #couple > div:last-child > div {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      text-align: center;
+    }
+
+    #couple h2,
+    #timeline h2 {
+      line-height: 1.1;
+    }
+
+    #countdown {
+      margin: 32px auto;
+      padding: 56px 16px;
+      text-align: center;
+    }
+
+    #countdown .countdown-frame {
+      max-width: 720px;
+      margin-inline: auto;
+    }
+
+    #countdown .countdown-canvas > div.relative {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    #countdown .countdown-canvas > div.relative > div {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+    }
+
+    #timeline {
+      padding: 56px 16px;
+    }
+
+    #timeline > div:last-child {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    #timeline article {
+      min-width: 0;
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    #timeline article a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(158, 117, 39, 0.35);
+      background: rgba(243, 236, 224, 0.75);
+      padding: 56px 16px;
+      text-align: center;
+    }
+
+    footer section {
+      max-width: 560px;
+      margin-inline: auto;
+    }
+
+    @media (max-width: 767px) {
+      nav > div:first-child {
+        padding-inline: 12px;
+      }
+
+      nav > div:first-child > div:nth-child(2) {
+        display: none !important;
+      }
+
+      .mobile-nav-links {
+        padding-inline: 10px;
+      }
+
+      .mobile-nav-links > div {
+        width: 100%;
+        min-width: 0;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 8.5px;
+        letter-spacing: 0.07em;
+      }
+
+      #top > div.pointer-events-none.absolute {
+        position: absolute;
+        top: 72px;
+        left: 50%;
+        width: 290px;
+        height: 290px;
+        transform: translateX(-50%);
+        opacity: 0.16;
+      }
+
+      nav > div:first-child > div:not(.hidden):last-child {
+        gap: 6px;
+      }
+
+      nav button {
+        padding: 7px 9px;
+        font-size: 11px;
+      }
+
+      #top {
+        padding: 20px 12px 44px;
+      }
+
+      #top .couple-portrait-mat {
+        width: min(250px, calc(100vw - 44px));
+      }
+
+      #top .script-name {
+        font-size: clamp(2rem, 10vw, 2.7rem);
+      }
+
+      #top > div.relative.z-10 > div.mt-5 {
+        padding-inline: 4px;
+      }
+
+      #top > div.relative.z-10 > div.mt-5 > div.flex > span:nth-child(3) {
+        width: auto;
+        max-width: calc(100vw - 32px);
+        padding-inline: 10px;
+        white-space: normal;
+      }
+
+      #blessing,
+      #couple,
+      #countdown,
+      #timeline {
+        max-width: 100%;
+      }
+
+      #couple > div:last-child > div {
+        grid-template-columns: 1fr;
+      }
+
+      #countdown {
+        margin-inline: 0;
+      }
+
+      #countdown .countdown-canvas {
+        padding: 14px 4px;
+      }
+
+      #countdown .countdown-canvas > div.relative > div {
+        padding-inline: 2px;
+      }
+
+      #countdown .countdown-canvas > div.relative > div span:first-child {
+        font-size: 1.55rem;
+      }
+
+      #countdown .countdown-canvas > div.relative > div span:last-child {
+        font-size: 8px;
+        letter-spacing: 0.06em;
+      }
+
+      #timeline > div:last-child {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      #timeline article {
+        min-height: auto;
+      }
+    }
+
+    @media (min-width: 768px) {
+      #top {
+        padding: 48px 24px 96px;
+      }
+
+      #top .couple-portrait-mat {
+        width: 330px;
+      }
+
+      #blessing,
+      #couple,
+      #timeline {
+        padding-inline: 24px;
+      }
     }
   </style>
 </head>
