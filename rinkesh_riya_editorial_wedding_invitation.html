@@ -3388,6 +3388,92 @@
       background: linear-gradient(135deg, #a6404c, #792e40) !important;
       color: #fff9ee !important;
     }
+
+    #eventCarousel {
+      display: flex !important;
+      align-items: stretch;
+      gap: 16px !important;
+      width: 100%;
+      min-width: 0;
+      padding: 10px 8px 24px;
+      overflow-x: auto !important;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 8px;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+      scrollbar-color: #c6913d #f6e8cd;
+      scrollbar-width: thin;
+      cursor: grab;
+    }
+
+    #eventCarousel:active {
+      cursor: grabbing;
+    }
+
+    #eventCarousel:focus-visible {
+      outline: 2px solid #873343;
+      outline-offset: 3px;
+    }
+
+    #eventCarousel > article {
+      flex: 0 0 min(80vw, 320px);
+      min-width: 0;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    #eventCarousel::-webkit-scrollbar {
+      height: 7px;
+    }
+
+    #eventCarousel::-webkit-scrollbar-track {
+      border-radius: 999px;
+      background: #f6e8cd;
+    }
+
+    #eventCarousel::-webkit-scrollbar-thumb {
+      border: 1px solid #f6e8cd;
+      border-radius: 999px;
+      background: #c6913d;
+    }
+
+    .event-swipe-hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 4px auto 0;
+      color: #72504a;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+
+    .event-swipe-hint span {
+      color: #873343;
+      font-size: 17px;
+    }
+
+    @media (max-width: 767px) {
+      #eventCarousel {
+        gap: 14px !important;
+        padding-inline: 4px;
+        scroll-padding-inline: 4px;
+      }
+
+      .event-swipe-hint {
+        font-size: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #eventCarousel {
+        scroll-behavior: auto;
+      }
+    }
   </style>
 </head>
 <body class="text-espresso font-sans antialiased overflow-x-hidden selection:bg-blush selection:text-espresso">
@@ -3802,8 +3888,14 @@
         </p>
       </div>
 
-      <!-- Responsive 4-Column Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+      <div
+        id="eventCarousel"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Wedding events. Swipe or scroll horizontally to see every celebration."
+        tabindex="0"
+      >
         <!-- Column 1: Haldi Ceremony -->
         <article class="flex flex-col justify-between bg-gradient-to-br from-[#FFFBEA] via-[#FFF1A9] to-[#FFF4DC] border border-[#E7C95C]/70 rounded-3xl p-6 sm:p-7 text-center editorial-shadow hover:-translate-y-1 transition duration-300">
           <div>
@@ -3940,6 +4032,9 @@
           </div>
         </article>
       </div>
+      <p class="event-swipe-hint" aria-hidden="true">
+        <span>←</span> Swipe or scroll to explore every celebration <span>→</span>
+      </p>
     </section>
 
     <!-- ==================== 7. INTERLOCKING R&R CREST FOOTER ==================== -->
