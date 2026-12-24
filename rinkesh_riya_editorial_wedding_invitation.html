@@ -2416,6 +2416,321 @@
         white-space: nowrap;
       }
     }
+
+    :root {
+      --paper: #fffaf4;
+      --paper-raised: #fffdf9;
+      --ink: #30252a;
+      --muted: #62545a;
+      --line: #e6d7cd;
+      --accent: #914653;
+      --accent-soft: #f4e2df;
+    }
+
+    body,
+    #mainInvitation {
+      background-color: var(--paper);
+    }
+
+    nav {
+      background: rgba(255, 251, 246, 0.97);
+      border-bottom-color: #e7d8ce;
+    }
+
+    nav a,
+    nav > div:first-child > div:nth-child(2) {
+      color: #59464c;
+    }
+
+    .mobile-nav-links {
+      background: #f8eee8;
+      border-top-color: #ead9d0;
+    }
+
+    .mobile-nav-links a {
+      color: #634d53;
+    }
+
+    #top {
+      background:
+        radial-gradient(ellipse at 18% 44%, rgba(201, 111, 92, 0.13), transparent 30rem),
+        radial-gradient(ellipse at 84% 26%, rgba(224, 172, 81, 0.18), transparent 28rem),
+        linear-gradient(125deg, #fff4e8 0%, #fbefeb 55%, #f6e8df 100%);
+    }
+
+    .hero-kicker {
+      border-color: rgba(145, 70, 83, 0.22);
+      color: #85404c;
+    }
+
+    .couple-portrait-mat {
+      border-color: rgba(145, 70, 83, 0.50) !important;
+      box-shadow:
+        0 24px 48px rgba(89, 49, 53, 0.15),
+        0 0 0 4px rgba(255, 250, 244, 0.72) !important;
+    }
+
+    #top .script-name {
+      color: #542f3a;
+    }
+
+    #top .script-name span {
+      color: #a76f35;
+    }
+
+    .hero-copy > p:first-child {
+      color: #624950 !important;
+    }
+
+    .hero-copy > div.flex > span:nth-child(3) {
+      border-color: #d7b8a5 !important;
+      color: #853d4d !important;
+    }
+
+    .hero-copy button {
+      border-color: #843e4e !important;
+      background: #843e4e !important;
+      color: #fffaf4 !important;
+      box-shadow: 0 8px 18px rgba(95, 43, 55, 0.16) !important;
+    }
+
+    .hero-copy a {
+      border-color: #a87450 !important;
+      color: #854756 !important;
+    }
+
+    #blessing {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(207, 159, 93, 0.15), transparent 25rem),
+        #4b2b39;
+    }
+
+    #blessing > div {
+      border-color: rgba(231, 207, 156, 0.34);
+    }
+
+    #blessing > div > div:nth-child(5) {
+      border-color: rgba(231, 207, 156, 0.62);
+      background: #f8efe2;
+    }
+
+    #blessing > div > div:nth-child(5) svg {
+      width: 31px;
+      height: 31px;
+    }
+
+    #blessing > div > p:first-of-type {
+      color: #e5c987 !important;
+    }
+
+    #blessing h2 {
+      color: #fffaf4 !important;
+    }
+
+    #blessing .font-serif {
+      color: #eee2d9 !important;
+    }
+
+    #blessing p:last-child {
+      color: #e5c987 !important;
+    }
+
+    #couple {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(88, 123, 92, 0.10), transparent 30rem),
+        #edf2e8;
+    }
+
+    #couple > div:last-child {
+      border-color: #d2dfd0;
+      background: rgba(255, 253, 248, 0.96);
+      box-shadow: 0 18px 36px rgba(47, 68, 51, 0.07);
+    }
+
+    #couple > div:last-child > div.pointer-events-none {
+      display: none !important;
+    }
+
+    #couple > div:last-child h3 {
+      color: #42644c;
+    }
+
+    #couple > div:last-child > div > div:first-child::after {
+      background: linear-gradient(transparent, #c0d0be, transparent);
+    }
+
+    #countdown {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.22), transparent 26rem),
+        #e7bf66;
+      border-color: #d5ab4f;
+    }
+
+    #countdown > div > p:first-child {
+      color: #6b3b37;
+    }
+
+    #countdown h2 {
+      color: #3e3029;
+    }
+
+    #countdown .countdown-canvas {
+      border-color: rgba(89, 64, 32, 0.36);
+    }
+
+    #countdown [id^="cd"] {
+      color: #694132;
+    }
+
+    #countdown .countdown-canvas > div.relative > div span:last-child {
+      color: #594b3b;
+    }
+
+    #timeline {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(145, 70, 83, 0.055), transparent 34rem),
+        var(--paper);
+    }
+
+    #timeline > div:first-child > p:first-child {
+      color: #914653;
+    }
+
+    #timeline > div:first-child > p:last-child {
+      color: #65565a;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+    }
+
+    #timeline article:nth-child(1) { --event-accent: #bb7b35; }
+    #timeline article:nth-child(2) { --event-accent: #547a5d; }
+    #timeline article:nth-child(3) { --event-accent: #8d536f; }
+    #timeline article:nth-child(4) { --event-accent: #914653; }
+
+    #timeline article {
+      border-top: 3px solid var(--event-accent) !important;
+      background: #fffdfa !important;
+    }
+
+    #timeline article .event-index {
+      border-color: color-mix(in srgb, var(--event-accent) 35%, white);
+      background: color-mix(in srgb, var(--event-accent) 9%, white);
+      color: var(--event-accent);
+    }
+
+    #timeline article > div:first-child > span,
+    #timeline article > div:first-child > p:first-of-type {
+      color: var(--event-accent) !important;
+    }
+
+    #timeline article a {
+      border-color: color-mix(in srgb, var(--event-accent) 35%, white) !important;
+      color: var(--event-accent) !important;
+    }
+
+    #timeline article > div:last-child {
+      color: var(--event-accent);
+    }
+
+    #timeline article a {
+      min-width: 108px;
+      white-space: nowrap;
+      font-size: 10px !important;
+    }
+
+    #timeline article a svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 14px;
+    }
+
+    footer {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(126, 160, 120, 0.15), transparent 25rem),
+        #283c34;
+    }
+
+    footer .script-name {
+      color: #e6ca8f;
+    }
+
+    @media (max-width: 767px) {
+      .mobile-nav-links > div {
+        font-size: 8.5px;
+      }
+
+      #top {
+        padding: 24px 18px 46px;
+      }
+
+      .hero-kicker {
+        margin-bottom: 14px;
+      }
+
+      .hero-portrait {
+        width: min(230px, calc(100vw - 72px));
+      }
+
+      .couple-portrait-mat > div.relative {
+        aspect-ratio: 4 / 5;
+      }
+
+      .couple-portrait-mat img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-portrait > div:last-child {
+        margin-top: 14px;
+      }
+
+      #top .script-name {
+        font-size: clamp(2.35rem, 11vw, 3rem);
+      }
+
+      .hero-copy {
+        margin-top: 18px !important;
+      }
+
+      .hero-copy > p:first-child {
+        margin-bottom: 14px;
+        font-size: 1.2rem !important;
+      }
+
+      .hero-copy > div.flex {
+        margin-bottom: 12px !important;
+      }
+
+      .hero-copy > div:last-child {
+        margin-top: 18px;
+      }
+
+      .hero-copy button,
+      .hero-copy a {
+        min-height: 40px;
+        padding: 8px 12px !important;
+        font-size: 9px !important;
+      }
+
+      .hero-copy button svg {
+        width: 16px;
+        height: 16px;
+        flex: 0 0 16px;
+      }
+
+      .hero-copy button span {
+        white-space: nowrap;
+      }
+
+      #blessing {
+        padding-block: 42px;
+      }
+
+      #countdown {
+        border-radius: 0;
+      }
+    }
   </style>
 </head>
 <body class="text-espresso font-sans antialiased overflow-x-hidden selection:bg-blush selection:text-espresso">
@@ -2707,7 +3022,7 @@
           Two Souls, One Destiny
         </p>
         <h2 class="font-serif text-4xl sm:text-5xl font-bold text-espresso mt-1.5">
-          The Groom &amp; The Bride
+          The Couple
         </h2>
         <div class="flex items-center justify-center gap-3 my-3.5">
           <span class="h-[1px] w-14 bg-gold/60"></span>
@@ -2756,7 +3071,7 @@
     <section id="countdown" class="reveal-section py-14 sm:py-18 px-4 bg-gradient-to-r from-sage/55 via-silk/65 to-blush/50 border-y border-gold/30 my-8">
       <div class="max-w-4xl mx-auto text-center">
         <p class="font-display uppercase tracking-[0.28em] text-[11px] font-semibold text-terracotta">
-          Every Moment Brings Us Closer
+          January 26, 2027
         </p>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1 mb-8">
           Until the wedding
