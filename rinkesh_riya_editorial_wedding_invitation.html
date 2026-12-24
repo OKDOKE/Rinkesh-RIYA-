@@ -2848,6 +2848,305 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
+
+    body,
+    #mainInvitation {
+      background: #f8f2e7;
+    }
+
+    nav {
+      border-bottom: 1px solid rgba(189, 152, 79, 0.6);
+      background: #fcf7ed;
+    }
+
+    nav a,
+    nav > div:first-child > div:nth-child(2) {
+      color: #31483b;
+    }
+
+    #top {
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 18% 44%, rgba(198, 157, 76, 0.16), transparent 30rem),
+        radial-gradient(ellipse at 84% 26%, rgba(115, 145, 105, 0.15), transparent 28rem),
+        linear-gradient(135deg, #213b32 0%, #2d493b 55%, #24392f 100%);
+    }
+
+    #top::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(215, 187, 125, 0.28);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #top .hero-toran {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      z-index: 1;
+      display: block !important;
+      width: min(760px, calc(100% - 48px));
+      height: 42px;
+      margin: 0;
+      transform: translateX(-50%);
+      opacity: 0.72;
+    }
+
+    #top .hero-toran svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-kicker {
+      color: #f0d99d;
+      border-color: rgba(215, 187, 125, 0.36);
+      background: rgba(13, 30, 24, 0.32);
+    }
+
+    .couple-portrait-mat {
+      border-color: #d6b66e !important;
+      background: linear-gradient(135deg, #fff8e9, #d6b66e 50%, #fff8e9) !important;
+      box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.32),
+        0 0 0 5px rgba(221, 193, 128, 0.24) !important;
+    }
+
+    #top .script-name {
+      color: #f5e4bd;
+    }
+
+    #top .script-name span {
+      color: #d6ad5c;
+    }
+
+    .hero-copy > p:first-child {
+      color: #f4ecde !important;
+    }
+
+    .hero-copy > div.flex > span:nth-child(3) {
+      border-color: rgba(225, 194, 128, 0.65) !important;
+      color: #f2d89a !important;
+    }
+
+    .hero-copy > p:last-of-type {
+      color: #fff9ee !important;
+    }
+
+    .hero-copy > p:last-of-type span {
+      color: #e4c477 !important;
+    }
+
+    .hero-copy button {
+      border-color: #d6b66e !important;
+      background: linear-gradient(135deg, #d7b76f, #a87a31) !important;
+      color: #263a30 !important;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24) !important;
+    }
+
+    .hero-copy a {
+      border-color: rgba(229, 208, 164, 0.72) !important;
+      color: #fff8e9 !important;
+      background: rgba(255, 255, 255, 0.06) !important;
+    }
+
+    #blessing {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(216, 184, 112, 0.18), transparent 27rem),
+        linear-gradient(145deg, #4a2939, #352334);
+    }
+
+    #couple {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(189, 152, 79, 0.18), transparent 30rem),
+        #e6ecdf;
+    }
+
+    #couple > div:last-child {
+      border-color: #c4b17e;
+      box-shadow: 0 20px 46px rgba(38, 57, 46, 0.12);
+    }
+
+    #couple > div:last-child h3 {
+      color: #355a45;
+    }
+
+    #countdown {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 251, 231, 0.34), transparent 28rem),
+        linear-gradient(135deg, #cda94f, #e4c77c 52%, #c39b43);
+      border-color: #b78d36;
+    }
+
+    #timeline {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(204, 175, 117, 0.20), transparent 34rem),
+        #f8f2e7;
+    }
+
+    #timeline article:nth-child(1) { --event-tint: #f3d87c; }
+    #timeline article:nth-child(2) { --event-tint: #bfd2b9; }
+    #timeline article:nth-child(3) { --event-tint: #dfc3d6; }
+    #timeline article:nth-child(4) { --event-tint: #edc3a9; }
+
+    #timeline article:nth-child(1),
+    #timeline article:nth-child(2),
+    #timeline article:nth-child(3),
+    #timeline article:nth-child(4) {
+      background: linear-gradient(145deg, var(--event-tint), color-mix(in srgb, var(--event-tint) 78%, #fff9ef)) !important;
+      border: 1px solid color-mix(in srgb, var(--event-accent) 46%, #fff9ef) !important;
+      border-left: 5px solid var(--event-accent) !important;
+      box-shadow: 0 14px 28px rgba(53, 44, 35, 0.12);
+    }
+
+    #timeline article a {
+      border-color: color-mix(in srgb, var(--event-accent) 40%, white) !important;
+      background: rgba(255, 251, 243, 0.82) !important;
+    }
+
+    footer {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(201, 168, 96, 0.2), transparent 26rem),
+        linear-gradient(145deg, #203b31, #172c25);
+      border-top-color: #b7954e;
+    }
+
+    #petalCanvas {
+      display: block !important;
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      width: 100%;
+      height: 100%;
+      opacity: 0.74;
+      pointer-events: none;
+    }
+
+    nav > div:first-child > div:last-child {
+      display: flex !important;
+    }
+
+    #replayIntroNavBtn,
+    #replayIntroFooterBtn {
+      display: none !important;
+    }
+
+    #showerPetalsBtn {
+      display: inline-flex !important;
+      align-items: center;
+      min-height: 38px;
+      padding: 8px 14px !important;
+      border: 1px solid #b99550 !important;
+      border-radius: 999px !important;
+      background: #f5e8c7 !important;
+      color: #344a3c !important;
+      font-size: 11px !important;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    footer > div > div.mt-6 {
+      display: flex !important;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    #footerBlessingBtn {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px !important;
+      border: 1px solid #d5b66e !important;
+      border-radius: 999px !important;
+      background: #e6ca8f !important;
+      color: #2a4035 !important;
+      font-size: 11px !important;
+      font-weight: 700;
+      letter-spacing: 0.08em !important;
+    }
+
+    footer > div > p:last-child {
+      display: block !important;
+      margin-top: 12px;
+      color: #d9c99e !important;
+      font-size: 11px;
+    }
+
+    @media (max-width: 767px) {
+      #top::after {
+        inset: 8px;
+      }
+
+      #top .hero-toran {
+        top: 4px;
+        width: calc(100% - 44px);
+        height: 30px;
+      }
+
+      #top {
+        padding-top: 38px;
+      }
+
+      nav > div:first-child > div:last-child {
+        gap: 0;
+      }
+
+      #showerPetalsBtn {
+        min-height: 34px;
+        padding-inline: 10px !important;
+        font-size: 9px !important;
+      }
+
+      footer > div > p:last-child {
+        max-width: 290px;
+        margin-inline: auto;
+      }
+    }
+
+    @media (max-width: 360px) {
+      nav > div:first-child > div:nth-child(2) {
+        display: none !important;
+      }
+
+      #top {
+        padding-top: 24px;
+      }
+
+      #top .couple-portrait-mat {
+        width: min(220px, calc(100vw - 44px));
+      }
+
+      #top .hero-kicker {
+        margin-bottom: 10px;
+      }
+
+      #top .hero-portrait > div:last-child {
+        margin-top: 10px;
+      }
+
+      .hero-copy {
+        margin-top: 12px !important;
+      }
+
+      .hero-copy > p:first-child {
+        margin-bottom: 10px;
+      }
+
+      .hero-copy > div.flex {
+        margin-block: 12px !important;
+      }
+
+      .hero-copy > p:last-of-type {
+        font-size: 16px !important;
+        line-height: 1.3;
+      }
+
+      .hero-copy > div:last-child {
+        margin-top: 12px;
+      }
+    }
   </style>
 </head>
 <body class="text-espresso font-sans antialiased overflow-x-hidden selection:bg-blush selection:text-espresso">
@@ -3821,13 +4120,13 @@
 
       const particles = [];
       const petalPalette = [
-        'rgba(255, 55, 135, 0.92)',
-        'rgba(255, 102, 62, 0.92)',
-        'rgba(255, 194, 38, 0.96)'
+        'rgba(183, 70, 105, 0.88)',
+        'rgba(202, 115, 77, 0.84)',
+        'rgba(220, 184, 104, 0.92)'
       ];
       const dustPalette = [
-        'rgba(255, 226, 104, 0.96)',
-        'rgba(255, 247, 196, 0.96)'
+        'rgba(224, 191, 117, 0.94)',
+        'rgba(255, 244, 215, 0.94)'
       ];
 
       function spawnAmbientParticle(fromTop = false) {
