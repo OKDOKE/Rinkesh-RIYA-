@@ -26,7 +26,8 @@
 
   <!-- Custom Luminous Editorial Palette & Typography -->
   <script>
-    if (window.tailwind) tailwind.config = {
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
       theme: {
         extend: {
           colors: {
@@ -1562,6 +1563,859 @@
       }
     }
 
+    /* A restrained editorial system: one type scale, one accent, clear rhythm. */
+    :root {
+      --paper: #f8f6f0;
+      --paper-raised: #fffdf8;
+      --ink: #29251f;
+      --muted: #71695d;
+      --line: #e4dccb;
+      --accent: #87662d;
+      --accent-soft: #f0e9d8;
+      --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+      --sans: "Plus Jakarta Sans", "Avenir Next", Arial, sans-serif;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    #mainInvitation {
+      background: var(--paper);
+    }
+
+    .patola-border {
+      height: 5px;
+      border: 0;
+      background: linear-gradient(90deg, #a17d40, #d6c39b 48%, #a17d40);
+    }
+
+    nav {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      background: rgba(255, 253, 248, 0.96);
+      box-shadow: none;
+    }
+
+    nav > div:first-child {
+      width: min(1120px, calc(100% - 48px));
+      min-height: 58px;
+      margin-inline: auto;
+      padding: 8px 0;
+    }
+
+    nav > div:first-child > a:first-child {
+      font-size: 16px;
+      letter-spacing: 0.16em;
+    }
+
+    nav > div:first-child > div:nth-child(2) {
+      gap: 28px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+    }
+
+    nav > div:first-child > div:last-child {
+      gap: 8px;
+    }
+
+    nav button {
+      padding: 7px 12px;
+      border-color: var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .mobile-nav-links {
+      display: none;
+    }
+
+    #top {
+      min-height: 0;
+      padding: 70px 28px 86px;
+      background:
+        radial-gradient(ellipse at 32% 42%, rgba(234, 224, 202, 0.34), transparent 34rem),
+        var(--paper);
+    }
+
+    #top::before {
+      display: none;
+    }
+
+    .hero-toran,
+    .hero-mandala,
+    .heritage-corner,
+    .hanging-floral-garland {
+      display: none !important;
+    }
+
+    .hero-layout {
+      width: min(1080px, 100%);
+      display: grid !important;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "portrait kicker"
+        "portrait copy";
+      column-gap: clamp(42px, 7vw, 100px);
+      row-gap: 18px;
+      align-items: center;
+      text-align: left;
+    }
+
+    .hero-kicker {
+      grid-area: kicker;
+      justify-self: start;
+      margin: 0;
+      padding: 0 0 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--accent);
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      line-height: 1.7;
+    }
+
+    .hero-portrait {
+      grid-area: portrait;
+      width: min(100%, 410px);
+      max-width: 410px;
+      margin: 0 auto;
+      animation: none;
+    }
+
+    .couple-photo-backdrop {
+      display: none;
+    }
+
+    .couple-portrait-mat {
+      padding: 10px !important;
+      border: 1px solid rgba(135, 102, 45, 0.48) !important;
+      border-radius: 220px 220px 14px 14px !important;
+      background: #fffdf8 !important;
+      box-shadow: 0 26px 52px rgba(48, 39, 25, 0.14) !important;
+    }
+
+    .couple-portrait-mat > span {
+      display: none;
+    }
+
+    .couple-portrait-mat > div.relative {
+      overflow: hidden;
+      border: 0 !important;
+      border-radius: 210px 210px 8px 8px !important;
+    }
+
+    .couple-portrait-mat img {
+      filter: none !important;
+      object-position: center 42%;
+    }
+
+    .hero-portrait > div:last-child {
+      margin-top: 20px;
+      padding: 0;
+    }
+
+    #top .script-name {
+      color: #453b2f;
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      text-shadow: none;
+      -webkit-text-fill-color: currentColor;
+      background: none;
+      animation: none;
+    }
+
+    #top .script-name span {
+      color: var(--accent);
+      font-family: var(--serif);
+      font-size: 0.7em;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero-copy {
+      grid-area: copy;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      text-align: left;
+    }
+
+    .hero-copy > p:first-child {
+      max-width: 470px;
+      margin: 0 0 24px;
+      color: #5e564b !important;
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 2.4vw, 1.9rem) !important;
+      font-style: normal;
+      line-height: 1.3 !important;
+    }
+
+    .hero-copy > div.flex {
+      justify-content: flex-start !important;
+      width: fit-content !important;
+      min-height: 0 !important;
+      margin: 0 0 20px !important;
+      padding: 0 !important;
+    }
+
+    .hero-copy > div.flex > span:nth-child(3) {
+      max-width: 100%;
+      padding: 8px 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      border-top: 1px solid var(--line) !important;
+      border-bottom: 1px solid var(--line) !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: var(--accent) !important;
+      font-family: var(--sans);
+      font-size: 11px !important;
+      font-weight: 600;
+      letter-spacing: 0.16em !important;
+    }
+
+    .hero-copy > p:last-of-type {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.25rem !important;
+      font-weight: 500;
+    }
+
+    .hero-copy > p:last-of-type span {
+      color: var(--accent) !important;
+      font-weight: 600;
+    }
+
+    .hero-copy > div:last-child {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start !important;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .hero-copy button,
+    .hero-copy a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 17px !important;
+      border: 1px solid var(--accent) !important;
+      border-radius: 3px !important;
+      background: var(--accent) !important;
+      color: #fffdf8 !important;
+      font-family: var(--sans);
+      font-size: 10px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.08em !important;
+      text-transform: uppercase;
+      box-shadow: none !important;
+    }
+
+    .hero-copy a {
+      background: transparent !important;
+      color: var(--accent) !important;
+    }
+
+    .reveal-section {
+      opacity: 1;
+      transform: none;
+    }
+
+    #blessing {
+      max-width: none;
+      margin: 0;
+      padding: 72px 24px;
+      background: #f0ece3;
+    }
+
+    #blessing::before,
+    #blessing::after,
+    #blessing > div > div.pointer-events-none {
+      display: none;
+    }
+
+    #blessing > div {
+      max-width: 820px;
+      min-height: 0;
+      border: 0;
+      border-radius: 0;
+      border-top: 1px solid rgba(135, 102, 45, 0.34);
+      border-bottom: 1px solid rgba(135, 102, 45, 0.34);
+      background: transparent;
+      box-shadow: none;
+      padding: 34px 16px;
+    }
+
+    #blessing > div > div:nth-child(5) {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      border-color: rgba(135, 102, 45, 0.36);
+      background: #f8f6f0;
+    }
+
+    #blessing > div > div:nth-child(5) svg {
+      display: block;
+      width: 28px;
+      height: 28px;
+    }
+
+    #blessing h2 {
+      max-width: 620px;
+      margin: 10px auto 18px;
+      color: #373128 !important;
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 500;
+      line-height: 1.08;
+    }
+
+    #blessing p,
+    #blessing .font-serif {
+      color: var(--muted) !important;
+    }
+
+    #blessing p:last-child {
+      margin-top: 20px;
+      color: var(--accent) !important;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+    }
+
+    #couple {
+      max-width: 1100px;
+      padding: 84px 28px;
+    }
+
+    #couple > div:first-child,
+    #timeline > div:first-child {
+      margin-bottom: 36px;
+    }
+
+    #couple > div:last-child {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--paper-raised);
+      box-shadow: 0 14px 38px rgba(48, 39, 25, 0.05);
+      padding: 38px 28px;
+    }
+
+    #couple > div:last-child > div > div {
+      padding: 14px 28px;
+    }
+
+    #couple h2,
+    #timeline h2,
+    #countdown h2 {
+      color: #373128;
+      font-family: var(--serif);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+    }
+
+    #couple > div:last-child h3 {
+      color: #8c6b36;
+      -webkit-text-fill-color: currentColor;
+      background: none;
+      font-family: var(--serif);
+      font-size: 3rem;
+      font-weight: 500;
+    }
+
+    #couple > div:last-child h3::after {
+      display: none;
+    }
+
+    #couple > div:last-child p {
+      color: var(--muted);
+    }
+
+    #couple > div:last-child p:last-child {
+      border-color: var(--line);
+    }
+
+    #countdown {
+      max-width: none;
+      width: 100%;
+      margin: 0;
+      padding: 72px 24px;
+      border: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      background: #f0ece3;
+      box-shadow: none;
+    }
+
+    #countdown > div {
+      max-width: 860px;
+    }
+
+    #countdown .countdown-frame {
+      border: 0;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+
+    #countdown .countdown-frame::before,
+    #countdown .countdown-frame::after,
+    #countdown .countdown-frame > span,
+    #countdown .countdown-canvas > span {
+      display: none;
+    }
+
+    #countdown .countdown-canvas {
+      border-radius: 0 !important;
+      border-top: 1px solid rgba(135, 102, 45, 0.30);
+      border-bottom: 1px solid rgba(135, 102, 45, 0.30);
+      background: transparent !important;
+      padding: 18px 4px !important;
+    }
+
+    #countdown [id^="cd"] {
+      color: var(--accent);
+      background: none;
+      -webkit-text-fill-color: currentColor;
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 5vw, 4rem);
+      font-weight: 500;
+      animation: none;
+    }
+
+    #countdown .countdown-canvas > div.relative > div span:last-child {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 0.13em;
+    }
+
+    #timeline {
+      max-width: 1100px;
+      padding: 88px 28px;
+    }
+
+    #timeline > div:first-child h2 {
+      font-size: clamp(2.5rem, 4vw, 3.6rem);
+    }
+
+    #timeline > div:last-child {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    #timeline article,
+    #timeline article:nth-child(odd),
+    #timeline article:nth-child(even) {
+      min-height: 0;
+      transform: none;
+      border: 1px solid var(--line) !important;
+      border-radius: 4px;
+      background: var(--paper-raised) !important;
+      box-shadow: 0 12px 30px rgba(48, 39, 25, 0.045);
+      padding: 28px;
+      text-align: left;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    #timeline article:hover,
+    #timeline article:nth-child(odd):hover,
+    #timeline article:nth-child(even):hover {
+      transform: none;
+      border-color: rgba(135, 102, 45, 0.48) !important;
+      box-shadow: 0 18px 38px rgba(48, 39, 25, 0.08);
+    }
+
+    #timeline article::before,
+    #timeline article::after {
+      display: none;
+    }
+
+    #timeline article > div:first-child {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      align-items: center;
+      column-gap: 14px;
+    }
+
+    #timeline article .event-index {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--accent);
+      font-family: var(--serif);
+      font-size: 15px;
+    }
+
+    #timeline article > div:first-child > span {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: start;
+      padding: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+      color: var(--accent) !important;
+      font-size: 9px !important;
+      letter-spacing: 0.12em !important;
+    }
+
+    #timeline article h3 {
+      grid-column: 2;
+      grid-row: 2;
+      margin: 2px 0 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    #timeline article > div:first-child > p:first-of-type {
+      grid-column: 2;
+      grid-row: 3;
+      margin: 4px 0 0;
+      color: var(--muted) !important;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    #timeline article > div:first-child > div.h-\\[1px\\] {
+      grid-column: 1 / -1;
+      width: 100%;
+      margin: 18px 0 14px;
+      background: var(--line);
+    }
+
+    #timeline article > div:first-child > p:last-of-type {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 1.14rem;
+      line-height: 1.5;
+    }
+
+    #timeline article a {
+      justify-self: start;
+      min-height: 36px;
+      margin-top: 18px !important;
+      padding: 0 12px !important;
+      border: 1px solid var(--line) !important;
+      border-radius: 3px !important;
+      background: transparent !important;
+      color: var(--accent) !important;
+      font-size: 9px !important;
+      letter-spacing: 0.08em !important;
+    }
+
+    #timeline article > div:last-child {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-color: var(--line);
+      color: #8a8173;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+    }
+
+    footer {
+      margin: 0;
+      padding: 54px 24px 42px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      background: #29251f;
+      color: #f8f6f0;
+    }
+
+    footer::before,
+    footer::after {
+      display: none;
+    }
+
+    footer > div {
+      position: relative;
+      z-index: 1;
+    }
+
+    footer .footer-logo {
+      width: min(116px, 32vw);
+      max-height: 110px;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      opacity: 0.88;
+    }
+
+    footer .script-name {
+      color: #e3c991;
+      -webkit-text-fill-color: currentColor;
+      background: none;
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      animation: none;
+    }
+
+    footer section {
+      padding-top: 22px;
+      border-color: rgba(255,255,255,.16);
+    }
+
+    footer section > div > div {
+      border-color: rgba(255,255,255,.16) !important;
+      border-radius: 4px !important;
+      background: rgba(255,255,255,.06) !important;
+    }
+
+    footer section > div > div > span {
+      color: #f8f6f0 !important;
+    }
+
+    footer section a {
+      min-height: 40px;
+      border: 1px solid rgba(227,201,145,.52);
+      border-radius: 3px !important;
+      background: transparent !important;
+      color: #f8f6f0 !important;
+      font-size: 11px !important;
+    }
+
+    footer section a[href^="https://wa.me"] {
+      border-color: rgba(255,255,255,.16);
+    }
+
+    @media (min-width: 1200px) {
+      #top {
+        padding-block: 84px 96px;
+      }
+
+      #timeline > div:last-child {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 767px) {
+      nav > div:first-child {
+        width: calc(100% - 32px);
+      }
+
+      nav > div:first-child > div:nth-child(2) {
+        display: none !important;
+      }
+
+      .mobile-nav-links {
+        display: block;
+        padding: 10px 16px;
+      }
+
+      .mobile-nav-links > div {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 8px;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+
+      .mobile-nav-links a:first-child {
+        font-size: 8px;
+        letter-spacing: 0.08em;
+      }
+
+      #top {
+        padding: 42px 18px 58px;
+      }
+
+      .hero-layout {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        text-align: center;
+      }
+
+      .hero-kicker {
+        align-self: center;
+        margin-bottom: 24px;
+        padding-bottom: 8px;
+        font-size: 8px;
+        letter-spacing: 0.12em;
+      }
+
+      .hero-portrait {
+        width: min(265px, calc(100vw - 72px));
+      }
+
+      #top .script-name {
+        font-size: clamp(2.5rem, 12vw, 3.35rem);
+      }
+
+      .hero-copy {
+        margin-top: 28px !important;
+        text-align: center;
+      }
+
+      .hero-copy > p:first-child {
+        margin: 0 auto 20px;
+        font-size: 1.34rem !important;
+      }
+
+      .hero-copy > div.flex,
+      .hero-copy > div:last-child {
+        justify-content: center !important;
+        margin-inline: auto;
+      }
+
+      .hero-copy > p:last-of-type {
+        font-size: 1.1rem !important;
+      }
+
+      #blessing {
+        padding: 50px 16px;
+      }
+
+      #blessing > div {
+        padding-inline: 8px;
+      }
+
+      #couple {
+        padding: 58px 16px;
+      }
+
+      #couple > div:last-child {
+        padding: 22px 14px;
+      }
+
+      #couple > div:last-child > div {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      #couple > div:last-child > div > div {
+        padding: 8px 12px 20px;
+      }
+
+      #couple > div:last-child > div > div:first-child::after {
+        right: 12%;
+        left: 12%;
+        top: auto;
+        bottom: 0;
+        width: auto;
+        height: 1px;
+      }
+
+      #countdown {
+        padding: 52px 14px;
+      }
+
+      #countdown .countdown-canvas > div.relative > div span:first-child {
+        font-size: clamp(1.8rem, 9vw, 2.6rem);
+      }
+
+      #countdown .countdown-canvas > div.relative > div span:last-child {
+        font-size: 8px;
+      }
+
+      #timeline {
+        padding: 62px 16px;
+      }
+
+      #timeline > div:last-child {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      #timeline article,
+      #timeline article:nth-child(odd),
+      #timeline article:nth-child(even) {
+        padding: 22px;
+      }
+
+      #timeline article > div:first-child {
+        grid-template-columns: 38px 1fr;
+        column-gap: 12px;
+      }
+
+      #timeline article .event-index {
+        width: 34px;
+        height: 34px;
+        font-size: 13px;
+      }
+
+      #timeline article h3 {
+        font-size: 1.55rem;
+      }
+
+      footer {
+        padding-inline: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    #petalCanvas,
+    nav > div:first-child > div:last-child,
+    footer > div > div.mt-6,
+    footer > div > p:last-child {
+      display: none !important;
+    }
+
+    @media (min-width: 768px) {
+      nav > div:first-child > div:nth-child(2) {
+        display: flex !important;
+      }
+
+      .hero-copy button svg {
+        width: 16px;
+        height: 16px;
+        flex: 0 0 16px;
+      }
+
+      .hero-copy button span {
+        white-space: nowrap;
+      }
+    }
   </style>
 </head>
 <body class="text-espresso font-sans antialiased overflow-x-hidden selection:bg-blush selection:text-espresso">
@@ -1699,40 +2553,8 @@
 
     <!-- ==================== 1. SINGLE HERO FRAME AT THE VERY TOP ==================== -->
     <header id="top" class="relative pt-8 pb-16 sm:pt-12 sm:pb-24 px-4 sm:px-6 overflow-hidden">
-      <div class="heritage-corner heritage-corner-left" aria-hidden="true">
-        <svg viewBox="0 0 180 220" fill="none">
-          <path d="M12 208C18 142 54 76 168 14" stroke="currentColor" stroke-width="1.2" opacity=".72"/>
-          <path d="M31 169C45 153 63 148 81 151C68 165 51 171 31 169ZM54 126C70 111 88 107 106 112C91 125 74 130 54 126ZM79 91C94 78 112 75 129 80C115 92 98 96 79 91ZM112 61C125 50 141 48 156 53C144 63 129 67 112 61Z" fill="currentColor" opacity=".42"/>
-          <circle cx="25" cy="188" r="7" fill="#B55A42" opacity=".72"/>
-          <circle cx="43" cy="149" r="5" fill="#C59E47" opacity=".82"/>
-          <circle cx="67" cy="112" r="6" fill="#B55A42" opacity=".68"/>
-          <circle cx="96" cy="78" r="5" fill="#C59E47" opacity=".82"/>
-          <circle cx="130" cy="47" r="4" fill="#B55A42" opacity=".68"/>
-        </svg>
-      </div>
-      <div class="heritage-corner heritage-corner-right" aria-hidden="true">
-        <svg viewBox="0 0 180 220" fill="none">
-          <path d="M168 208C162 142 126 76 12 14" stroke="currentColor" stroke-width="1.2" opacity=".72"/>
-          <path d="M149 169C135 153 117 148 99 151C112 165 129 171 149 169ZM126 126C110 111 92 107 74 112C89 125 106 130 126 126ZM101 91C86 78 68 75 51 80C65 92 82 96 101 91ZM68 61C55 50 39 48 24 53C36 63 51 67 68 61Z" fill="currentColor" opacity=".42"/>
-          <circle cx="155" cy="188" r="7" fill="#B55A42" opacity=".72"/>
-          <circle cx="137" cy="149" r="5" fill="#C59E47" opacity=".82"/>
-          <circle cx="113" cy="112" r="6" fill="#B55A42" opacity=".68"/>
-          <circle cx="84" cy="78" r="5" fill="#C59E47" opacity=".82"/>
-          <circle cx="50" cy="47" r="4" fill="#B55A42" opacity=".68"/>
-        </svg>
-      </div>
-
-      <div class="hanging-floral-garland" aria-hidden="true">
-        <span class="garland-line"></span>
-        <span class="garland-flower flower-one">✿</span>
-        <span class="garland-flower flower-two">✦</span>
-        <span class="garland-flower flower-three">❀</span>
-        <span class="garland-flower flower-four">✦</span>
-        <span class="garland-flower flower-five">✿</span>
-      </div>
-
       <!-- Decorative Marigold & Mango-Leaf Toran Garland Across Top -->
-      <div class="max-w-4xl mx-auto mb-6 opacity-90 pointer-events-none" aria-hidden="true">
+      <div class="hero-toran max-w-4xl mx-auto mb-6 opacity-90 pointer-events-none" aria-hidden="true">
         <svg class="w-full h-10 sm:h-12" viewBox="0 0 800 60" fill="none" preserveAspectRatio="none">
           <path d="M0,6 Q200,48 400,12 Q600,48 800,6" stroke="#9E7527" stroke-width="1.5" fill="none" opacity="0.6"/>
           <path d="M0,10 Q200,52 400,16 Q600,52 800,10" stroke="#B55A42" stroke-width="1" stroke-dasharray="4 4" fill="none" opacity="0.55"/>
@@ -1747,7 +2569,7 @@
       </div>
 
       <!-- Slowly Rotating Mandala Halo Behind the Top Arched Frame -->
-      <div class="pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 w-[360px] h-[360px] sm:w-[540px] sm:h-[540px] opacity-25">
+      <div class="hero-mandala pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 w-[360px] h-[360px] sm:w-[540px] sm:h-[540px] opacity-25">
         <svg class="w-full h-full animate-spin-slow text-gold" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.6">
           <circle cx="100" cy="100" r="95" stroke-dasharray="3 3" />
           <circle cx="100" cy="100" r="82" />
@@ -1756,14 +2578,14 @@
         </svg>
       </div>
 
-      <div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center">
+      <div class="hero-layout relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center">
         <!-- Auspicious Sanskrit Header -->
-        <p class="font-display text-[11px] sm:text-xs uppercase tracking-[0.28em] text-terracotta font-semibold mb-6">
+        <p class="hero-kicker font-display text-[11px] sm:text-xs uppercase tracking-[0.28em] text-terracotta font-semibold mb-6">
           ॥ श्री गणेशाय नमः • शुभ विवाह निमंत्रण ॥
         </p>
 
         <!-- SINGLE GRAND ARCHED COUPLE FRAME AT THE TOP -->
-        <div class="relative w-full max-w-[300px] sm:max-w-[360px] mx-auto animate-float">
+        <div class="hero-portrait relative w-full max-w-[300px] sm:max-w-[360px] mx-auto animate-float">
           <!-- Ornamental Halo Behind the Portrait -->
           <div class="couple-photo-backdrop -z-10" aria-hidden="true">
             <span class="absolute left-1/2 top-[7%] -translate-x-1/2 text-gold/75 text-sm">❖</span>
@@ -1801,9 +2623,9 @@
         </div>
 
         <!-- Editorial Invitation Subtitle & Date -->
-        <div class="mt-5 max-w-xl mx-auto">
+        <div class="hero-copy mt-5 max-w-xl mx-auto">
           <p class="font-serif italic text-xl sm:text-2xl text-taupe leading-relaxed">
-            Together with their joyful families, warmly request the honour of your presence as they unite in sacred matrimony
+            With our families, we invite you to celebrate the wedding of Rinkesh &amp; Riya.
           </p>
 
           <!-- Delicate Gold Divider -->
@@ -1870,7 +2692,7 @@
           <span class="h-[1px] w-14 bg-gold/60"></span>
         </div>
         <p class="font-serif italic text-xl sm:text-2xl text-taupe leading-relaxed max-w-2xl mx-auto">
-          “When two souls are destined to walk together across seven lifetimes, every ritual becomes a prayer and every blessing becomes an eternal memory. Your gracious presence will illuminate our celebration.”
+          “With the blessings of our elders, we invite you to join us as we celebrate our wedding and the joining of our families.”
         </p>
         <p class="font-display text-xs uppercase tracking-[0.22em] text-gold font-semibold mt-6">
           Cordially Invited By Both Families
@@ -1912,13 +2734,7 @@
               <h3 class="script-name font-script text-5xl gold-calligraphy mt-1">
                 Rinkesh
               </h3>
-              <p class="font-serif text-lg sm:text-xl text-taupe leading-relaxed mt-3">
-                Warm-hearted, grounded in family values, and endlessly thoughtful—Rinkesh brings calm strength, laughter, and devotion into every chapter he shares with Riya.
-              </p>
             </div>
-            <p class="mt-4 pt-3 border-t border-gold/20 font-serif italic text-base text-gold">
-              “Stepping forward with pride, grace, and lifelong devotion.”
-            </p>
           </div>
 
           <!-- The Bride Tribute -->
@@ -1930,13 +2746,7 @@
               <h3 class="script-name font-script text-5xl gold-calligraphy mt-1">
                 Riya
               </h3>
-              <p class="font-serif text-lg sm:text-xl text-taupe leading-relaxed mt-3">
-                Radiant, compassionate, and effortlessly graceful—Riya illuminates every gathering with her gentle spirit, timeless elegance, and heartfelt affection.
-              </p>
             </div>
-            <p class="mt-4 pt-3 border-t border-gold/20 font-serif italic text-base text-terracotta">
-              “Entering a new home with love, light, and eternal joy.”
-            </p>
           </div>
         </div>
       </div>
@@ -1949,7 +2759,7 @@
           Every Moment Brings Us Closer
         </p>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1 mb-8">
-          Countdown to Forever
+          Until the wedding
         </h2>
 
         <!-- Sculpted Horizontal Countdown Ribbon -->
@@ -2016,7 +2826,7 @@
           <span class="h-[1px] w-14 bg-gold"></span>
         </div>
         <p class="font-serif italic text-xl text-taupe">
-          We warmly invite you to grace each auspicious ceremony with your love and blessings.
+          We look forward to celebrating with you.
         </p>
       </div>
 
@@ -2025,8 +2835,8 @@
         <!-- Column 1: Haldi Ceremony -->
         <article class="flex flex-col justify-between bg-gradient-to-br from-[#FFFBEA] via-[#FFF1A9] to-[#FFF4DC] border border-[#E7C95C]/70 rounded-3xl p-6 sm:p-7 text-center editorial-shadow hover:-translate-y-1 transition duration-300">
           <div>
-            <div class="w-12 h-12 mx-auto rounded-full bg-[#FFF3A8] border border-[#E3A82B]/70 flex items-center justify-center text-xl shadow-sm mb-4">
-              🌼
+            <div class="event-index" aria-hidden="true">
+              01
             </div>
             <span class="inline-block px-3 py-1 rounded-full bg-silk border border-gold/40 text-[10px] uppercase tracking-[0.2em] text-terracotta font-semibold">
               Sat, Jan 24, 2027
@@ -2039,7 +2849,7 @@
             </p>
             <div class="h-[1px] w-12 mx-auto bg-gold/40 my-4"></div>
             <p class="font-serif text-base sm:text-lg text-taupe leading-relaxed">
-              A radiant morning of sacred turmeric, marigold petals, joyful folk songs, and warm family blessings for the bride and groom.
+              A family Haldi ceremony with turmeric, blessings, and time together.
             </p>
             <a
               href="https://maps.app.goo.gl/HqYhxqLx3Fh9yHoTA?g_st=iw"
@@ -2062,8 +2872,8 @@
         <!-- Column 2: Grah Santek -->
         <article class="flex flex-col justify-between bg-gradient-to-br from-[#F5FAF3] via-[#E4F0DF] to-[#FBF8EC] border border-[#AFC9A8]/80 rounded-3xl p-6 sm:p-7 text-center editorial-shadow hover:-translate-y-1 transition duration-300">
           <div>
-            <div class="w-12 h-12 mx-auto rounded-full bg-[#E8F3E5] border border-[#AFC9A8]/90 flex items-center justify-center text-xl shadow-sm mb-4">
-              🪔
+            <div class="event-index" aria-hidden="true">
+              02
             </div>
             <span class="inline-block px-3 py-1 rounded-full bg-silk border border-gold/40 text-[10px] uppercase tracking-[0.2em] text-terracotta font-semibold">
               Mon, Jan 25, 2027
@@ -2076,7 +2886,7 @@
             </p>
             <div class="h-[1px] w-12 mx-auto bg-gold/40 my-4"></div>
             <p class="font-serif text-base sm:text-lg text-taupe leading-relaxed">
-              Traditional Gujarati sacred havan and ancestral prayers invoking peace, harmony, and divine grace ahead of the wedding day.
+              A traditional havan and prayers with our families before the wedding.
             </p>
             <a
               href="https://maps.app.goo.gl/HqYhxqLx3Fh9yHoTA?g_st=iw"
@@ -2099,8 +2909,8 @@
         <!-- Column 3: Dandiya Raas -->
         <article class="flex flex-col justify-between bg-gradient-to-br from-[#FFF5F7] via-[#F2E9F5] to-[#EAF3EC] border border-[#CFA4B7]/75 rounded-3xl p-6 sm:p-7 text-center editorial-shadow hover:-translate-y-1 transition duration-300">
           <div>
-            <div class="w-12 h-12 mx-auto rounded-full bg-[#F3E7F1] border border-[#CFA4B7]/80 flex items-center justify-center text-xl shadow-sm mb-4">
-              💃
+            <div class="event-index" aria-hidden="true">
+              03
             </div>
             <span class="inline-block px-3 py-1 rounded-full bg-silk border border-gold/40 text-[10px] uppercase tracking-[0.2em] text-terracotta font-semibold">
               Mon, Jan 25, 2027
@@ -2113,7 +2923,7 @@
             </p>
             <div class="h-[1px] w-12 mx-auto bg-gold/40 my-4"></div>
             <p class="font-serif text-base sm:text-lg text-taupe leading-relaxed">
-              An enchanting evening of vibrant traditional attire, rhythmic dhol beats, swirling Garba circles, and joyous celebration.
+              Join us for an evening of Dandiya, Garba, and music.
             </p>
             <a
               href="https://maps.app.goo.gl/HqYhxqLx3Fh9yHoTA?g_st=iw"
@@ -2136,8 +2946,8 @@
         <!-- Column 4: Baarat to Maliadhara -->
         <article class="flex flex-col justify-between bg-gradient-to-br from-[#FFF8EE] via-[#F8E8D4] to-[#F3E3E8] border-2 border-[#CBAE73]/85 rounded-3xl p-6 sm:p-7 text-center editorial-shadow hover:-translate-y-1 transition duration-300">
           <div>
-            <div class="w-12 h-12 mx-auto rounded-full bg-[#F6E7C9] border border-[#CBAE73] flex items-center justify-center text-xl shadow-sm mb-4">
-              👑
+            <div class="event-index" aria-hidden="true">
+              04
             </div>
             <span class="inline-block px-3 py-1 rounded-full bg-blush border border-gold/60 text-[10px] uppercase tracking-[0.2em] text-espresso font-semibold">
               Tue, Jan 26, 2027
@@ -2150,7 +2960,7 @@
             </p>
             <div class="h-[1px] w-12 mx-auto bg-gold/50 my-4"></div>
             <p class="font-serif text-base sm:text-lg text-taupe leading-relaxed">
-              Join the royal Baarat procession to <strong class="text-espresso font-semibold">Maliadhara</strong> for the sacred Hast Melap.
+              Join the wedding procession to <strong class="text-espresso font-semibold">Maliadhara</strong> for the Hast Melap.
             </p>
           </div>
           <div class="mt-6 pt-3 border-t border-gold/35 text-[11px] uppercase tracking-[0.22em] text-terracotta font-semibold">
