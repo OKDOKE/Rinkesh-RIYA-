@@ -2994,9 +2994,9 @@
     }
 
     #timeline article:nth-child(2) {
-      --event-tint: #83dda1;
-      --event-shade: #42ad71;
-      --event-accent: #124a30;
+      --event-tint: #ffd18a;
+      --event-shade: #ef8736;
+      --event-accent: #7d3509;
     }
 
     #timeline article:nth-child(3) {
@@ -3215,6 +3215,173 @@
       .hero-copy > div:last-child {
         margin-top: 12px;
       }
+    }
+
+    :root {
+      --wedding-paper: #fff4e1;
+      --wedding-ink: #4a2f2a;
+      --wedding-maroon: #873343;
+      --wedding-gold: #b88735;
+    }
+
+    body,
+    #mainInvitation {
+      background: var(--wedding-paper) !important;
+      color: var(--wedding-ink);
+    }
+
+    nav,
+    #top,
+    #blessing,
+    #couple,
+    #countdown,
+    #timeline,
+    footer {
+      background: transparent !important;
+    }
+
+    nav {
+      border-bottom-color: rgba(184, 135, 53, 0.48);
+    }
+
+    nav a,
+    nav > div:first-child > div:nth-child(2) {
+      color: var(--wedding-maroon);
+    }
+
+    #top::after {
+      border-color: rgba(184, 135, 53, 0.38);
+    }
+
+    .hero-kicker {
+      border-color: rgba(184, 135, 53, 0.5);
+      background: rgba(184, 135, 53, 0.1);
+      color: var(--wedding-maroon);
+    }
+
+    #top .script-name {
+      color: var(--wedding-maroon);
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    #top .script-name span {
+      color: #b55a42;
+    }
+
+    .hero-copy > p:first-child {
+      color: var(--wedding-ink) !important;
+    }
+
+    .hero-copy > div.flex > span:nth-child(3) {
+      border-color: rgba(184, 135, 53, 0.68) !important;
+      background: #fffaf0 !important;
+      color: var(--wedding-maroon) !important;
+      box-shadow: 0 5px 16px rgba(117, 61, 43, 0.12);
+    }
+
+    .hero-copy > p:last-of-type {
+      color: var(--wedding-ink) !important;
+    }
+
+    .hero-copy > p:last-of-type span {
+      color: var(--wedding-maroon) !important;
+    }
+
+    .hero-copy button {
+      border-color: #9d3948 !important;
+      background: linear-gradient(135deg, #a6404c, #792e40) !important;
+      color: #fff9ee !important;
+      box-shadow: 0 10px 24px rgba(111, 42, 55, 0.2) !important;
+    }
+
+    .hero-copy a {
+      border-color: rgba(135, 51, 67, 0.55) !important;
+      background: rgba(255, 250, 240, 0.9) !important;
+      color: var(--wedding-maroon) !important;
+    }
+
+    #blessing > div,
+    #couple > div:last-child {
+      border-color: rgba(184, 135, 53, 0.52);
+      background: rgba(255, 250, 240, 0.72) !important;
+      box-shadow: 0 18px 42px rgba(100, 54, 43, 0.1);
+    }
+
+    #blessing h2,
+    #couple > div:last-child h3,
+    #countdown h2 {
+      color: var(--wedding-maroon) !important;
+    }
+
+    #couple > div:last-child,
+    #countdown > div > p:first-child {
+      color: var(--wedding-ink) !important;
+    }
+
+    #blessing > div > p:nth-of-type(2) {
+      color: var(--wedding-ink) !important;
+    }
+
+    #blessing > div > h2.font-serif {
+      color: var(--wedding-maroon) !important;
+    }
+
+    #blessing > div > p:first-of-type,
+    #blessing > div > p:last-child {
+      color: var(--wedding-maroon) !important;
+    }
+
+    #countdown {
+      border-top-color: transparent !important;
+      border-bottom-color: transparent !important;
+    }
+
+    #countdown .countdown-frame {
+      border-color: rgba(184, 135, 53, 0.62);
+      background: rgba(255, 250, 240, 0.86);
+      box-shadow: 0 18px 42px rgba(100, 54, 43, 0.12);
+    }
+
+    #countdown .countdown-canvas {
+      background: linear-gradient(135deg, #fffaf0, #f8e9d1) !important;
+    }
+
+    #countdown [id^="cd"] {
+      color: var(--wedding-maroon) !important;
+      text-shadow: none;
+    }
+
+    #countdown .countdown-canvas > div.relative > div span:last-child {
+      color: #6a4b41 !important;
+    }
+
+    #timeline > div:first-child > p:first-child,
+    #timeline > div:first-child > h2 {
+      color: var(--wedding-maroon);
+    }
+
+    footer {
+      border-top-color: rgba(184, 135, 53, 0.55);
+      color: var(--wedding-ink);
+    }
+
+    footer .script-name {
+      color: var(--wedding-maroon);
+    }
+
+    footer section > div > div {
+      border-color: rgba(184, 135, 53, 0.52) !important;
+      background: rgba(255, 250, 240, 0.88) !important;
+    }
+
+    #showerPetalsBtn {
+      color: var(--wedding-maroon) !important;
+    }
+
+    #footerBlessingBtn {
+      border-color: #9d3948 !important;
+      background: linear-gradient(135deg, #a6404c, #792e40) !important;
+      color: #fff9ee !important;
     }
   </style>
 </head>
