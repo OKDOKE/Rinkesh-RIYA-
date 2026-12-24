@@ -3564,6 +3564,505 @@
         transition: none;
       }
     }
+
+    /* A warmer, more cinematic wedding-template direction. */
+    :root {
+      --wedding-wine: #4b1d30;
+      --wedding-wine-deep: #321622;
+      --wedding-gold: #d7b36b;
+      --wedding-cream: #fffaf1;
+      --wedding-ink: #34242b;
+      --wedding-muted: #74636a;
+    }
+
+    body {
+      background: var(--wedding-cream);
+      color: var(--wedding-ink);
+    }
+
+    #mainInvitation {
+      background: var(--wedding-cream);
+    }
+
+    .patola-border {
+      height: 3px;
+      border: 0;
+      background: linear-gradient(90deg, #a97843, #f1dba8 50%, #a97843);
+    }
+
+    nav {
+      background: rgba(57, 25, 39, 0.97) !important;
+      border-bottom: 1px solid rgba(215, 179, 107, 0.3);
+      color: var(--wedding-cream);
+      box-shadow: 0 8px 24px rgba(34, 15, 24, 0.12);
+    }
+
+    nav > div:first-child > a:first-child,
+    nav > div:first-child > div:nth-child(2) {
+      color: var(--wedding-cream);
+    }
+
+    nav > div:first-child > div:nth-child(2) a {
+      color: #f5e9d7 !important;
+    }
+
+    nav > div:first-child > a:first-child span {
+      color: var(--wedding-gold);
+    }
+
+    nav > div:first-child > div:nth-child(2) a:hover,
+    .mobile-nav-links a:first-child {
+      color: var(--wedding-gold) !important;
+    }
+
+    nav button {
+      border-color: rgba(215, 179, 107, 0.55);
+      background: transparent;
+      color: var(--wedding-cream);
+    }
+
+    nav button:last-child {
+      border-color: var(--wedding-gold);
+      background: var(--wedding-gold);
+      color: var(--wedding-wine-deep);
+      font-weight: 700;
+    }
+
+    .mobile-nav-links {
+      border-color: rgba(215, 179, 107, 0.2);
+      background: var(--wedding-wine);
+    }
+
+    .mobile-nav-links > div {
+      color: #f5e9d7;
+    }
+
+    .mobile-nav-links a {
+      color: #f5e9d7 !important;
+    }
+
+    .mobile-nav-links a:hover {
+      color: var(--wedding-gold) !important;
+    }
+
+    #top {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: min(720px, calc(100svh - 64px));
+      padding: 64px 28px 76px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 82% 15%, rgba(177, 108, 104, 0.24), transparent 34%),
+        radial-gradient(ellipse at 12% 100%, rgba(137, 79, 83, 0.26), transparent 38%),
+        linear-gradient(120deg, var(--wedding-wine-deep), #5a243b 55%, #3b1a2c) !important;
+      color: var(--wedding-cream);
+    }
+
+    #top::before {
+      display: block !important;
+      position: absolute;
+      top: 50%;
+      right: -210px;
+      width: min(54vw, 680px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(215, 179, 107, 0.14);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, transparent 53%, rgba(215, 179, 107, 0.09) 53.2%, transparent 53.6%),
+        radial-gradient(circle, transparent 66%, rgba(215, 179, 107, 0.12) 66.2%, transparent 66.6%);
+      content: "";
+      pointer-events: none;
+      transform: translateY(-50%);
+    }
+
+    #top::after {
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(215, 179, 107, 0.18);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-layout {
+      position: relative;
+      z-index: 1;
+      width: min(1080px, 100%);
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      column-gap: clamp(42px, 7vw, 96px);
+    }
+
+    .hero-kicker {
+      color: var(--wedding-gold);
+      border-color: rgba(215, 179, 107, 0.35);
+      background: rgba(255, 250, 241, 0.06);
+    }
+
+    .hero-portrait {
+      width: min(100%, 410px);
+      max-width: 410px;
+      filter: drop-shadow(0 26px 35px rgba(15, 6, 11, 0.32));
+    }
+
+    .couple-portrait-mat {
+      border: 1px solid rgba(237, 211, 159, 0.88) !important;
+      background: linear-gradient(145deg, #f7e8c8, #b88851) !important;
+      box-shadow: 0 0 0 7px rgba(255, 250, 241, 0.06), 0 0 0 8px rgba(215, 179, 107, 0.56) !important;
+    }
+
+    .couple-portrait-mat > div.relative {
+      border-color: rgba(255, 250, 241, 0.42) !important;
+    }
+
+    #top .script-name,
+    #top .hero-copy > h1 {
+      color: var(--wedding-cream) !important;
+      background: none;
+      -webkit-text-fill-color: currentColor;
+      font-family: var(--serif);
+      font-weight: 500;
+      text-shadow: none;
+      animation: none;
+    }
+
+    #top .hero-copy > h1 {
+      margin: 0 0 18px;
+      font-size: clamp(3.2rem, 5.8vw, 5.2rem) !important;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+      text-wrap: balance;
+    }
+
+    #top .script-name span {
+      color: var(--wedding-gold);
+      -webkit-text-fill-color: currentColor;
+      font-size: 0.68em;
+      font-style: italic;
+    }
+
+    .hero-copy > p:first-of-type {
+      color: #f5e8dc !important;
+    }
+
+    .hero-copy > div.flex > span:nth-child(3) {
+      border-color: rgba(231, 205, 157, 0.7) !important;
+      background: rgba(255, 250, 241, 0.08) !important;
+      color: #f1dba8 !important;
+    }
+
+    .hero-copy > p:last-of-type,
+    .hero-copy > p:last-of-type span {
+      color: #fff7eb !important;
+    }
+
+    .hero-copy > p:last-of-type span {
+      color: var(--wedding-gold) !important;
+    }
+
+    .hero-copy button {
+      border-color: var(--wedding-gold) !important;
+      background: var(--wedding-gold) !important;
+      color: var(--wedding-wine-deep) !important;
+      box-shadow: 0 12px 26px rgba(12, 4, 8, 0.2) !important;
+    }
+
+    .hero-copy a {
+      border-color: rgba(255, 250, 241, 0.62) !important;
+      background: transparent !important;
+      color: var(--wedding-cream) !important;
+    }
+
+    #blessing {
+      padding: 76px 24px;
+      background: #f4ede2 !important;
+    }
+
+    #blessing > div,
+    #couple > div:last-child {
+      border: 1px solid rgba(169, 120, 67, 0.26);
+      border-radius: 8px;
+      background: rgba(255, 250, 241, 0.88) !important;
+      box-shadow: 0 18px 48px rgba(67, 36, 44, 0.08);
+    }
+
+    #blessing h2,
+    #couple h2,
+    #timeline h2 {
+      color: var(--wedding-wine) !important;
+    }
+
+    #couple > div:first-child,
+    #timeline > div:first-child {
+      text-align: center;
+    }
+
+    #blessing > div > p:nth-of-type(2) {
+      color: var(--wedding-muted) !important;
+    }
+
+    #couple {
+      padding-block: 84px;
+    }
+
+    #couple > div:last-child h3 {
+      color: #9b6b32;
+    }
+
+    #countdown {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(161, 85, 91, 0.28), transparent 54%),
+        linear-gradient(115deg, #351725, #542139 55%, #3d1a2d) !important;
+      color: var(--wedding-cream);
+    }
+
+    #countdown h2,
+    #countdown > div > p:first-child {
+      color: var(--wedding-cream) !important;
+    }
+
+    #countdown > div > p:first-child {
+      opacity: 0.78;
+    }
+
+    #countdown .countdown-canvas {
+      border-color: rgba(231, 205, 157, 0.42);
+      background: rgba(255, 250, 241, 0.06) !important;
+    }
+
+    #countdown [id^="cd"] {
+      color: #f1dba8 !important;
+    }
+
+    #countdown .countdown-canvas > div.relative > div span:last-child {
+      color: #f5e8dc !important;
+    }
+
+    #ribbonSaveDateBtn {
+      border: 0;
+      background: transparent !important;
+      color: #f1dba8 !important;
+    }
+
+    #countdown > div {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    #timeline {
+      padding-block: 88px;
+    }
+
+    #timeline article:nth-child(1) {
+      --event-tint: #fff1bd;
+      --event-accent: #bb8b21;
+    }
+
+    #timeline article:nth-child(2) {
+      --event-tint: #eaf2dd;
+      --event-accent: #6f8b51;
+    }
+
+    #timeline article:nth-child(3) {
+      --event-tint: #f9e3ea;
+      --event-accent: #b64f70;
+    }
+
+    #timeline article:nth-child(4) {
+      --event-tint: #ffead8;
+      --event-accent: #bd6944;
+    }
+
+    #timeline article {
+      border: 1px solid color-mix(in srgb, var(--event-accent) 32%, white) !important;
+      border-top: 3px solid var(--event-accent) !important;
+      border-radius: 8px !important;
+      background: var(--event-tint) !important;
+      box-shadow: 0 14px 34px rgba(67, 36, 44, 0.08);
+    }
+
+    #timeline article > div:first-child > span,
+    #timeline article .event-index {
+      color: color-mix(in srgb, var(--event-accent) 80%, #39232b) !important;
+    }
+
+    #timeline article > div:first-child > h3 {
+      color: var(--wedding-wine) !important;
+    }
+
+    #timeline article > div:first-child > p:last-of-type {
+      color: #56474a !important;
+    }
+
+    #timeline article a {
+      border-color: color-mix(in srgb, var(--event-accent) 45%, white) !important;
+      color: var(--wedding-wine) !important;
+    }
+
+    .event-swipe-hint {
+      color: var(--wedding-muted);
+    }
+
+    .event-swipe-hint span {
+      color: var(--wedding-wine);
+    }
+
+    footer {
+      border-top: 1px solid rgba(215, 179, 107, 0.36);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(161, 85, 91, 0.24), transparent 54%),
+        linear-gradient(115deg, #351725, #542139 55%, #3d1a2d) !important;
+      color: var(--wedding-cream);
+    }
+
+    footer .footer-logo {
+      width: 106px;
+      max-height: 106px;
+      padding: 8px;
+      border: 1px solid rgba(215, 179, 107, 0.55);
+      border-radius: 50%;
+      background: var(--wedding-cream);
+      mix-blend-mode: normal;
+      opacity: 1;
+    }
+
+    footer .script-name {
+      color: #f1dba8;
+    }
+
+    footer section > div > div {
+      border-color: rgba(215, 179, 107, 0.35) !important;
+      background: rgba(255, 250, 241, 0.08) !important;
+    }
+
+    footer section .contact-name {
+      color: var(--wedding-cream) !important;
+    }
+
+    footer > div > p,
+    footer > div > p:nth-last-child(1) {
+      color: #eadbd2;
+    }
+
+    #footerBlessingBtn {
+      border-color: var(--wedding-gold) !important;
+      background: var(--wedding-gold) !important;
+      color: var(--wedding-wine-deep) !important;
+    }
+
+    #replayIntroFooterBtn {
+      border-color: rgba(255, 250, 241, 0.5) !important;
+      background: transparent !important;
+      color: var(--wedding-cream) !important;
+    }
+
+    @media (max-width: 767px) {
+      #top {
+        min-height: 0;
+        padding: 38px 20px 52px;
+      }
+
+      #top::after {
+        inset: 10px;
+      }
+
+      .hero-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        grid-template-areas:
+          "kicker"
+          "portrait"
+          "copy";
+        gap: 18px;
+        text-align: center;
+      }
+
+      .hero-kicker {
+        justify-self: center;
+        max-width: 100%;
+        margin: 0;
+        font-size: 9px;
+      }
+
+      .hero-portrait {
+        width: min(72vw, 285px);
+        max-width: 285px;
+      }
+
+      #top .hero-copy {
+        text-align: center;
+      }
+
+      #top .hero-copy > h1 {
+        margin-bottom: 12px;
+        font-size: clamp(2.65rem, 11vw, 3.65rem) !important;
+      }
+
+      .hero-copy > p:first-of-type {
+        max-width: 30ch;
+        margin-inline: auto;
+        font-size: 1.2rem !important;
+      }
+
+      .hero-copy > div.flex,
+      .hero-copy > div:last-child {
+        justify-content: center !important;
+        margin-inline: auto !important;
+      }
+
+      #blessing,
+      #couple,
+      #timeline {
+        padding-inline: 18px;
+      }
+
+      #blessing {
+        padding-block: 48px;
+      }
+
+      #couple {
+        padding-block: 56px;
+      }
+
+      #countdown {
+        padding: 50px 18px;
+      }
+
+      #timeline {
+        padding-block: 60px;
+      }
+
+      #eventCarousel > article {
+        flex-basis: min(84vw, 330px);
+      }
+
+      footer {
+        padding-inline: 18px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      nav > div:first-child {
+        width: calc(100% - 24px);
+      }
+
+      nav > div:first-child > div:last-child button:first-child {
+        display: none;
+      }
+
+      .mobile-nav-links > div {
+        gap: 16px;
+      }
+
+      #top .hero-copy > h1 {
+        font-size: clamp(2.35rem, 10.4vw, 2.8rem) !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #top::before {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body class="text-espresso font-sans antialiased overflow-x-hidden selection:bg-blush selection:text-espresso">
